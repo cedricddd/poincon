@@ -3,6 +3,7 @@
 export const dynamic = 'force-dynamic'
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { readErrorMessage } from '@/lib/response-error'
 import { Link } from '@/i18n/navigation'
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
@@ -32,7 +33,7 @@ function PinModal({ user, onClose }: { user: User; onClose: () => void }) {
       body: JSON.stringify({ pin }),
     })
     setSaving(false)
-    if (!res.ok) { setError((await res.json()).error ?? t('errorGeneric')); return }
+    if (!res.ok) { setError(await readErrorMessage(res, t('errorGeneric'))); return }
     setMsg(t('pinSet')); setPin('')
   }
 
@@ -45,7 +46,7 @@ function PinModal({ user, onClose }: { user: User; onClose: () => void }) {
       body: JSON.stringify({ pin: null }),
     })
     setSaving(false)
-    if (!res.ok) { setError((await res.json()).error ?? t('errorGeneric')); return }
+    if (!res.ok) { setError(await readErrorMessage(res, t('errorGeneric'))); return }
     setMsg(t('pinCleared'))
   }
 
@@ -156,7 +157,7 @@ export default function UsersPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
-      if (!res.ok) { setError((await res.json()).error); return }
+      if (!res.ok) { setError(await readErrorMessage(res, tc('error'))); return }
       setEditingId(null)
       fetchUsers()
     } finally {
@@ -167,7 +168,7 @@ export default function UsersPage() {
   const deleteUser = async (id: string, name: string) => {
     if (!confirm(t('confirmDelete', { name }))) return
     const res = await fetch(`/api/admin/users?id=${id}`, { method: 'DELETE' })
-    if (!res.ok) { setError((await res.json()).error); return }
+    if (!res.ok) { setError(await readErrorMessage(res, tc('error'))); return }
     fetchUsers()
   }
 
@@ -178,7 +179,7 @@ export default function UsersPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: user.id, active }),
     })
-    if (!res.ok) { setError((await res.json()).error); return }
+    if (!res.ok) { setError(await readErrorMessage(res, tc('error'))); return }
     fetchUsers()
   }
 
@@ -189,7 +190,7 @@ export default function UsersPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId: id }),
     })
-    if (!res.ok) { setError((await res.json()).error); return }
+    if (!res.ok) { setError(await readErrorMessage(res, tc('error'))); return }
     const data = await res.json()
     setError(t('anonymizeResult', { count: data.logsAnonymized, name }))
     setTimeout(() => setError(''), 4000)

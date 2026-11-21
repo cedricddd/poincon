@@ -4,6 +4,7 @@ export const dynamic = 'force-dynamic'
 import { useState, useEffect, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import { useTranslations, useLocale } from 'next-intl'
+import { readErrorMessage } from '@/lib/response-error'
 import { Card } from '@/components/Card'
 import { Button } from '@/components/Button'
 import { WorkModesSettings } from '@/components/admin/WorkModesSettings'
@@ -37,6 +38,7 @@ interface CompanySettings {
 
 export default function SettingsPage() {
   const t = useTranslations('settings')
+  const tc = useTranslations('common')
   const locale = useLocale()
   const bcp = BCP47[locale] ?? 'fr-BE'
   const { data: session, update: updateSession } = useSession()
@@ -142,7 +144,7 @@ export default function SettingsPage() {
     setError('')
     try {
       const res = await fetch('/api/stripe/cancel', { method: 'POST' })
-      if (!res.ok) { setError((await res.json()).error); return }
+      if (!res.ok) { setError(await readErrorMessage(res, tc('error'))); return }
       setSettings(prev => prev ? { ...prev, stripeCancelAtPeriodEnd: true } : prev)
       setSuccess(t('cancelScheduled'))
     } catch {
@@ -157,7 +159,7 @@ export default function SettingsPage() {
     setError('')
     try {
       const res = await fetch('/api/stripe/reactivate', { method: 'POST' })
-      if (!res.ok) { setError((await res.json()).error); return }
+      if (!res.ok) { setError(await readErrorMessage(res, tc('error'))); return }
       setSettings(prev => prev ? { ...prev, stripeCancelAtPeriodEnd: false } : prev)
       setSuccess(t('reactivated'))
     } catch {

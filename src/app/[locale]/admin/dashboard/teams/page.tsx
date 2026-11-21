@@ -3,6 +3,7 @@
 export const dynamic = 'force-dynamic'
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { readErrorMessage } from '@/lib/response-error'
 import { showToast } from '@/hooks/useToast'
 import { usePlan } from '@/hooks/usePlan'
 import { UpgradeBanner } from '@/components/UpgradeBanner'
@@ -117,7 +118,7 @@ export default function TeamsPage() {
       body: JSON.stringify({ name: newTeamName.trim() }),
     })
     if (res.ok) { setNewTeamName(''); fetchData(); showToast(t('toastTeamCreated'), 'success') }
-    else showToast((await res.json()).error ?? t('errorGeneric'), 'error')
+    else showToast(await readErrorMessage(res, t('errorGeneric')), 'error')
     setCreating(false)
   }
 
@@ -240,7 +241,7 @@ export default function TeamsPage() {
       fetchData()
       showToast(editingCycleId ? t('toastCycleUpdated') : t('toastCycleCreated'), 'success')
     } else {
-      showToast((await res.json()).error ?? t('errorGeneric'), 'error')
+      showToast(await readErrorMessage(res, t('errorGeneric')), 'error')
     }
     setSavingCycle(false)
   }

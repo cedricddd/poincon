@@ -3,6 +3,7 @@
 export const dynamic = 'force-dynamic'
 import { useEffect, useState, useCallback } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
+import { readErrorMessage } from '@/lib/response-error'
 import { Card } from '@/components/Card'
 import { formatHours } from '@/lib/format-hours'
 
@@ -184,7 +185,7 @@ export default function ReportsPage() {
       }),
     })
     setSending(false)
-    if (!res.ok) { setReportErr((await res.json()).error ?? t('reportFailed')); return }
+    if (!res.ok) { setReportErr(await readErrorMessage(res, t('reportFailed'))); return }
     setReportOpen(false)
     fetchCorrections()
   }
