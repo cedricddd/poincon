@@ -245,7 +245,7 @@ export default function SuperAdminAccounts() {
                     </td>
                     <td className="py-3 px-4 text-[var(--pp-muted)] text-xs">
                       {acc.adminEmail}
-                      {acc.contactEmail && <div className="text-[0.7rem]">{acc.contactEmail}</div>}
+                      {acc.contactEmail && acc.contactEmail.toLowerCase() !== acc.adminEmail.toLowerCase() && <div className="text-[0.7rem]">{acc.contactEmail}</div>}
                     </td>
                     <td className="py-3 px-4">
                       <span className="px-2 py-1 rounded-full text-xs font-medium bg-[var(--pp-info)]/10 text-[var(--pp-info)]">
