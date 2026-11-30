@@ -5,9 +5,9 @@ import { Callout, KeyTakeaway } from '../_components'
 export const meta: BlogMeta = {
   title: 'Pointeuse obligatoire en 2027 : ce que dit la loi belge',
   description:
-    "Toutes les entreprises devront-elles pointer au 1ᵉʳ janvier 2027 ? Qui est concerné, exceptions, amendes : le point (sept. 2026) et comment s'y préparer.",
+    "Toutes les entreprises devront-elles pointer au 1ᵉʳ janvier 2027 ? Qui est concerné, exceptions, amendes : le point (nov. 2026) et comment s'y préparer.",
   publishedAt: '2026-09-07',
-  updatedAt: '2026-09-07',
+  updatedAt: '2026-11-30',
   keywords: [
     'pointage obligatoire belgique',
     'pointeuse obligatoire 2027',
@@ -22,7 +22,7 @@ export const meta: BlogMeta = {
     },
     {
       q: 'À partir de quand l’obligation s’appliquera-t-elle exactement ?',
-      a: "Le gouvernement fédéral vise le 1ᵉʳ janvier 2027. Les employeurs qui n'ont pas encore de système à cette date disposeraient d'une période transitoire jusqu'au 31 mars 2027 pour se mettre en conformité.",
+      a: "Le gouvernement fédéral vise le 1ᵉʳ janvier 2027. Les employeurs qui n'ont pas encore de système à cette date disposeraient d'une période transitoire jusqu'au 31 mars 2027 pour se mettre en conformité. Le texte n'étant pas encore voté, cette date peut encore glisser.",
     },
     {
       q: 'Faut-il acheter une pointeuse physique ?',
@@ -53,8 +53,12 @@ export default function Body() {
             avec une période transitoire jusqu&apos;au 31 mars 2027.
           </li>
           <li>
-            À ce jour (septembre 2026), <strong>la loi belge n&apos;est ni votée ni publiée</strong> : le texte est
+            À ce jour (novembre 2026), <strong>la loi belge n&apos;est ni votée ni publiée</strong> : le texte est
             encore à l&apos;état d&apos;avant-projet.
+          </li>
+          <li>
+            La crise budgétaire fédérale de novembre 2026 rend <strong>le calendrier incertain</strong> : la date du
+            1ᵉʳ janvier 2027 n&apos;est pas garantie.
           </li>
           <li>
             Elle transpose l&apos;arrêt de la Cour de justice de l&apos;UE de 2019 — le principe s&apos;impose donc
@@ -101,7 +105,7 @@ export default function Body() {
         la Belgique ne l&apos;a pas encore fait.
       </p>
 
-      <h2>Où en est la loi ? (septembre 2026)</h2>
+      <h2>Où en est la loi ? (novembre 2026)</h2>
       <p>Le processus est engagé mais loin d&apos;être terminé :</p>
       <ol>
         <li>
@@ -110,7 +114,7 @@ export default function Body() {
         </li>
         <li>
           Un <strong>avant-projet de loi</strong> est soumis pour avis au Conseil national du travail (avis
-          n° 2462).
+          n° 2462). Les partenaires sociaux y ont rendu un avis divisé à l&apos;automne 2026.
         </li>
         <li>
           Le <strong>5 février 2026</strong>, une proposition de résolution est déposée à la Chambre des
@@ -118,9 +122,17 @@ export default function Body() {
         </li>
         <li>
           Restent à venir : passage en Conseil des ministres, avis du Conseil d&apos;État, vote au Parlement, puis
-          publication au <strong>Moniteur belge</strong>.
+          publication au <strong>Moniteur belge</strong>. Fin novembre 2026, aucune de ces étapes n&apos;a été
+          annoncée publiquement.
         </li>
       </ol>
+      <p>
+        Le contexte politique n&apos;aide pas. Début novembre 2026, faute d&apos;accord sur le budget, le Premier
+        ministre a présenté la démission de son gouvernement. Le roi l&apos;a refusée et a demandé la reprise des
+        négociations, en accordant ensuite un délai supplémentaire. Le gouvernement reste en fonction, mais tant
+        que le budget n&apos;est pas bouclé, l&apos;adoption du texte au 1ᵉʳ janvier 2027 est loin d&apos;être
+        acquise.
+      </p>
       <p>
         Tant que ces étapes ne sont pas franchies, les détails — exceptions exactes, modalités de contrôle,
         sanctions — peuvent encore évoluer. Les secrétariats sociaux le formulent tous de la même façon : le
@@ -167,7 +179,10 @@ export default function Body() {
         <li>choisir un système d&apos;enregistrement objectif (horodatage côté serveur, pas déclaratif) ;</li>
         <li>s&apos;assurer que les enregistrements sont infalsifiables et tracés (journal d&apos;audit) ;</li>
         <li>prévoir une conservation des données d&apos;au moins cinq ans ;</li>
-        <li>tester le dispositif sur une équipe avant fin 2026, pour être opérationnel au 1ᵉʳ janvier.</li>
+        <li>
+          tester le dispositif sur une équipe dès maintenant : si la date est maintenue, la période transitoire
+          court jusqu&apos;au 31 mars 2027, et si elle glisse, vous aurez de l&apos;avance.
+        </li>
       </ul>
       <Callout>
         Pointon est une pointeuse belge conçue exactement pour ces exigences : enregistrement objectif, audit
@@ -231,10 +246,20 @@ export default function Body() {
             « Enregistrement du temps de travail obligatoire à partir de 2027 ? »
           </a>
         </li>
+        <li>
+          Euronews —{' '}
+          <a
+            href="https://www.euronews.com/2026/11/16/belgian-king-grants-pm-de-wever-more-time-to-agree-new-budget"
+            rel="nofollow noopener"
+            target="_blank"
+          >
+            « Belgian king grants PM De Wever more time to agree new budget » (16/11/2026)
+          </a>
+        </li>
       </ul>
 
       <p className="blog-prose__note">
-        Dernière vérification : 7 septembre 2026. Cet article sera mis à jour à chaque avancée du texte (vote au
+        Dernière vérification : 30 novembre 2026. Cet article sera mis à jour à chaque avancée du texte (vote au
         Parlement, publication au Moniteur belge).
       </p>
     </>

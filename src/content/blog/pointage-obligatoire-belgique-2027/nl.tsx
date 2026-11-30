@@ -5,9 +5,9 @@ import { Callout, KeyTakeaway } from '../_components'
 export const meta: BlogMeta = {
   title: 'Verplichte tijdregistratie in België (2027): wat zegt de wet?',
   description:
-    'Tijdregistratie verplicht vanaf 1 januari 2027? Data, kleine ondernemingen, uitzonderingen en boetes: de stand van zaken (sept. 2026) en hoe u zich voorbereidt.',
+    'Tijdregistratie verplicht vanaf 1 januari 2027? Data, kleine ondernemingen, uitzonderingen en boetes: de stand van zaken (nov. 2026) en hoe u zich voorbereidt.',
   publishedAt: '2026-09-07',
-  updatedAt: '2026-09-07',
+  updatedAt: '2026-11-30',
   keywords: [
     'tijdregistratie verplicht 2027',
     'arbeidstijdregistratie 2027',
@@ -25,7 +25,7 @@ export const meta: BlogMeta = {
     },
     {
       q: 'Vanaf wanneer geldt de verplichting precies?',
-      a: 'De federale regering mikt op 1 januari 2027. Werkgevers zonder systeem op die datum zouden een overgangsperiode tot 31 maart 2027 krijgen om in orde te komen.',
+      a: 'De federale regering mikt op 1 januari 2027. Werkgevers zonder systeem op die datum zouden een overgangsperiode tot 31 maart 2027 krijgen om in orde te komen. Omdat de tekst nog niet gestemd is, kan die datum nog verschuiven.',
     },
     {
       q: 'Moet ik een fysieke prikklok kopen?',
@@ -56,8 +56,12 @@ export default function Body() {
             een overgangsperiode tot 31 maart 2027.
           </li>
           <li>
-            Vandaag (september 2026) is <strong>de Belgische wet niet gestemd, niet gepubliceerd</strong>: de
+            Vandaag (november 2026) is <strong>de Belgische wet niet gestemd, niet gepubliceerd</strong>: de
             tekst is nog een voorontwerp.
+          </li>
+          <li>
+            Door de federale begrotingscrisis van november 2026 is <strong>de timing onzeker</strong>: 1 januari
+            2027 is niet gegarandeerd.
           </li>
           <li>
             Ze zet het arrest van het Hof van Justitie van de EU uit 2019 om — het principe geldt dus
@@ -101,7 +105,7 @@ export default function Body() {
         verplichting voor álle werknemers geldt. Verschillende buurlanden hebben al gelegifereerd; België nog niet.
       </p>
 
-      <h2>Waar staat de wet? (september 2026)</h2>
+      <h2>Waar staat de wet? (november 2026)</h2>
       <p>Het proces is opgestart, maar nog lang niet afgerond:</p>
       <ol>
         <li>
@@ -110,7 +114,7 @@ export default function Body() {
         </li>
         <li>
           Een <strong>voorontwerp van wet</strong> wordt voor advies voorgelegd aan de Nationale Arbeidsraad
-          (advies nr. 2462).
+          (advies nr. 2462). De sociale partners brachten in het najaar van 2026 een verdeeld advies uit.
         </li>
         <li>
           Op <strong>5 februari 2026</strong> wordt een voorstel van resolutie ingediend in de Kamer van
@@ -118,9 +122,16 @@ export default function Body() {
         </li>
         <li>
           Nog te komen: behandeling in de ministerraad, advies van de Raad van State, stemming in het Parlement en
-          publicatie in het <strong>Belgisch Staatsblad</strong>.
+          publicatie in het <strong>Belgisch Staatsblad</strong>. Eind november 2026 is geen van die stappen
+          publiek aangekondigd.
         </li>
       </ol>
+      <p>
+        De politieke context helpt niet. Begin november 2026 bood de premier het ontslag van zijn regering aan
+        omdat er geen begrotingsakkoord was. De koning weigerde het, vroeg om de onderhandelingen te hervatten en
+        gaf daarna extra tijd. De regering blijft aan, maar zolang de begroting niet rond is, is de goedkeuring
+        van de tekst tegen 1 januari 2027 verre van zeker.
+      </p>
       <p>
         Zolang die stappen niet zijn gezet, kunnen de details — de exacte uitzonderingen, de controlemodaliteiten,
         de sancties — nog wijzigen. De sociale secretariaten verwoorden het allemaal op dezelfde manier: de tekst
@@ -169,7 +180,10 @@ export default function Body() {
         <li>een objectief registratiesysteem kiezen (tijdstempel aan serverzijde, niet aangegeven);</li>
         <li>ervoor zorgen dat de registraties onvervalsbaar zijn en getraceerd worden (auditlog);</li>
         <li>een bewaring van de gegevens van minstens vijf jaar voorzien;</li>
-        <li>het systeem testen bij één team vóór eind 2026, om operationeel te zijn op 1 januari.</li>
+        <li>
+          het systeem nu al testen bij één team: blijft de datum behouden, dan loopt de overgangsperiode tot
+          31 maart 2027; schuift ze op, dan hebt u een voorsprong.
+        </li>
       </ul>
       <Callout>
         Pointon is een Belgische prikklok die exact voor deze eisen is ontworpen: objectieve registratie,
@@ -206,10 +220,20 @@ export default function Body() {
             « Tijdsregistratie verplicht vanaf 2027? »
           </a>
         </li>
+        <li>
+          Euronews —{' '}
+          <a
+            href="https://www.euronews.com/2026/11/16/belgian-king-grants-pm-de-wever-more-time-to-agree-new-budget"
+            rel="nofollow noopener"
+            target="_blank"
+          >
+            « Belgian king grants PM De Wever more time to agree new budget » (16/11/2026)
+          </a>
+        </li>
       </ul>
 
       <p className="blog-prose__note">
-        Laatste controle: 7 september 2026. Dit artikel wordt bijgewerkt bij elke stap van de tekst (stemming in
+        Laatste controle: 30 november 2026. Dit artikel wordt bijgewerkt bij elke stap van de tekst (stemming in
         het Parlement, publicatie in het Belgisch Staatsblad).
       </p>
     </>
