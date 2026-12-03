@@ -48,7 +48,10 @@ export async function GET(req: NextRequest) {
   const isFirstOfMonth = day === 1
 
   // Récupérer toutes les companies avec un plan actif
+  // Demo accounts never receive e-mails (their admin addresses are not real mailboxes),
+  // and soft-deleted companies must not keep receiving their data.
   const companies = await prisma.company.findMany({
+    where: { isDemo: false, deletedAt: null },
     include: {
       plan: true,
       admin: { select: { email: true, name: true } },
@@ -58,8 +61,22 @@ export async function GET(req: NextRequest) {
 
   let sent = 0
   let skipped = 0
+  const failed: string[] = []
 
   for (const company of companies) {
+    // One failing company (bad address, SMTP hiccup) must not stop the exports of the others.
+    try {
+      if (await exportCompany(company)) sent++
+      else skipped++
+    } catch (err) {
+      failed.push(company.id)
+      console.error('[cron] scheduled export failed', company.id, err)
+    }
+  }
+
+  return NextResponse.json({ sent, skipped, failed: failed.length, total: companies.length })
+
+  async function exportCompany(company: (typeof companies)[number]): Promise<boolean> {
     const planName = (company.plan?.name?.toUpperCase() ?? 'FREE') as PlanName
     const limits = PLAN_LIMITS[planName]
     const schedule = limits.scheduledExport
@@ -69,7 +86,7 @@ export async function GET(req: NextRequest) {
       (schedule === 'weekly' && isMonday) ||
       (schedule === 'monthly' && isFirstOfMonth)
 
-    if (!shouldSend) { skipped++; continue }
+    if (!shouldSend) return false
 
     // Calculer la période (bornes calendaires de Bruxelles, pas celles du serveur)
     let periodStart: Date
@@ -97,7 +114,7 @@ export async function GET(req: NextRequest) {
       orderBy: [{ date: 'asc' }, { arrivalTime: 'asc' }],
     })
 
-    if (records.length === 0) { skipped++; continue }
+    if (records.length === 0) return false
 
     const csv = buildCsv(records)
     const periodLabel = schedule === 'weekly'
@@ -127,8 +144,6 @@ export async function GET(req: NextRequest) {
       }],
     })
 
-    sent++
+    return true
   }
-
-  return NextResponse.json({ sent, skipped, total: companies.length })
 }
