@@ -12,11 +12,12 @@ export async function GET() {
   const plan = await getCompanyPlan(auth.admin.companyId)
   const company = await prisma.company.findUnique({
     where: { id: auth.admin.companyId },
-    select: { qrAccountOnly: true },
+    select: { qrAccountOnly: true, clockOnSiteOnly: true },
   })
   return NextResponse.json({
     hasAccess: planCanAccess(plan, 'kiosk'),
     qrAccountOnly: company?.qrAccountOnly ?? false,
+    clockOnSiteOnly: company?.clockOnSiteOnly ?? false,
   })
 }
 
@@ -28,19 +29,20 @@ export async function PATCH(req: NextRequest) {
   if (!planCanAccess(plan, 'kiosk')) return NextResponse.json({ error: 'Plan insuffisant' }, { status: 403 })
 
   const body = await req.json()
-  if (typeof body.qrAccountOnly !== 'boolean') {
+  const data: { qrAccountOnly?: boolean; clockOnSiteOnly?: boolean } = {}
+  if (typeof body.qrAccountOnly === 'boolean') data.qrAccountOnly = body.qrAccountOnly
+  if (typeof body.clockOnSiteOnly === 'boolean') data.clockOnSiteOnly = body.clockOnSiteOnly
+  if (Object.keys(data).length === 0) {
     return NextResponse.json({ error: 'Aucun champ à mettre à jour' }, { status: 400 })
   }
 
-  const before = await prisma.company.findUnique({
-    where: { id: auth.admin.companyId },
-    select: { qrAccountOnly: true },
-  })
+  const select = { qrAccountOnly: true, clockOnSiteOnly: true }
+  const before = await prisma.company.findUnique({ where: { id: auth.admin.companyId }, select })
 
   const company = await prisma.company.update({
     where: { id: auth.admin.companyId },
-    data: { qrAccountOnly: body.qrAccountOnly },
-    select: { qrAccountOnly: true },
+    data,
+    select,
   })
 
   await logAudit({

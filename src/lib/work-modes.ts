@@ -39,6 +39,27 @@ export async function resolveWorkMode(companyId: string, workModeId?: string | n
   return { mode: modes.find(m => m.isDefault) ?? modes[0] }
 }
 
+/** Company setting: the app button is refused, arrival and departure go through a site QR code or the kiosk. */
+export async function isCompanyOnSiteOnly(companyId: string | null | undefined): Promise<boolean> {
+  if (!companyId) return false
+  const company = await prisma.company.findUnique({ where: { id: companyId }, select: { clockOnSiteOnly: true } })
+  return company?.clockOnSiteOnly ?? false
+}
+
+/**
+ * Company-wide gate for the app button (no work code involved): the same 422 codes as the
+ * work-mode gates, without `workMode`, so clients show their generic on-site message.
+ */
+export function checkCompanyOnSite(onSiteOnly: boolean, kind: 'arrival' | 'departure') {
+  if (!onSiteOnly) return null
+  return {
+    status: 422,
+    body: kind === 'arrival'
+      ? { error: 'Arrivée : pointez avec le QR code de la borne.', code: 'ARRIVAL_ON_SITE_ONLY' }
+      : { error: 'Départ : pointez avec le QR code de la borne.', code: 'DEPARTURE_ON_SITE_ONLY' },
+  }
+}
+
 type ArrivalMode = ArrivalRules & { code: string; label: string }
 
 /**

@@ -299,6 +299,8 @@
     "arrivalAfterLimit": "Clock-in not allowed after {time} with {code}. Choose another code (for example mission) or contact your manager.",
     "onSiteOnly": "For {label}, clock in with the site QR code or the kiosk.",
     "departureOnSiteOnly": "For {label}, clock out with the site QR code or the kiosk.",
+    "onSiteOnlyCompany": "Clock in with the kiosk QR code.",
+    "departureOnSiteOnlyCompany": "Clock out with the kiosk QR code.",
     "scanQr": "Scan the QR code",
     "errorBreakStart": "Error starting the break",
     "errorBreakEnd": "Error ending the break",
@@ -676,7 +678,9 @@
     "qrTitle": "QR code clocking",
     "qrDesc": "Phones signed in to another company can never use your QR codes.",
     "qrAccountOnly": "Restrict QR to Pointon accounts",
-    "qrAccountOnlyDesc": "Employees must be signed in to Pointon on their phone. No PIN is asked: they clock in with one tap. Recommended for large teams. Off: any phone can scan and clock in with a PIN."
+    "qrAccountOnlyDesc": "Employees must be signed in to Pointon on their phone. No PIN is asked: they clock in with one tap. Recommended for large teams. Off: any phone can scan and clock in with a PIN.",
+    "clockOnSiteOnly": "Clock in at the kiosk only",
+    "clockOnSiteOnlyDesc": "Employees can no longer clock in with the app button: arrival and departure are recorded by scanning the kiosk or site QR code. Off: the app button stays available."
   },
   "legal": {
     "privacy": "Privacy",

@@ -80,6 +80,8 @@ export default function ClockPage() {
   const [isViaQr, setIsViaQr] = useState(false)
   // Company work codes (feature flag work_rules) — empty = legacy MODES
   const [workModes, setWorkModes] = useState<WorkModeOption[]>([])
+  // Company setting: clocking only through the kiosk / site QR, the button stays off
+  const [companyOnSiteOnly, setCompanyOnSiteOnly] = useState(false)
   const [workModeId, setWorkModeId] = useState('')
   // Approved leave covering today: replaces the clock-in button unless the employee insists
   const [leaveToday, setLeaveToday] = useState<{ leaveType: string; endDate: string } | null>(null)
@@ -117,7 +119,8 @@ export default function ClockPage() {
   useEffect(() => {
     fetch('/api/user/work-modes')
       .then(r => (r.ok ? r.json() : { modes: [] }))
-      .then(({ modes }: { modes: WorkModeOption[] }) => {
+      .then(({ modes, onSiteOnly }: { modes: WorkModeOption[]; onSiteOnly?: boolean }) => {
+        setCompanyOnSiteOnly(!!onSiteOnly)
         if (!modes?.length) return
         const initial = modes.find(m => m.isDefault) ?? modes[0]
         setWorkModes(modes)
@@ -270,12 +273,14 @@ export default function ClockPage() {
   // Same for the departure, read from the code the open record was clocked with.
   const openWorkMode = workModes.find(m => m.id === openWorkModeId)
   const departureOnSiteOnly = isClockedIn && !!openWorkMode?.requireOnSiteDeparture
-  const buttonLocked = onSiteOnly || departureOnSiteOnly
+  const buttonLocked = onSiteOnly || departureOnSiteOnly || companyOnSiteOnly
 
   // Translated message for the server's arrival refusals, falling back to its own text.
   const arrivalErrorMessage = (data: any): string => {
     if (data?.code === 'ARRIVAL_AFTER_LIMIT') return t('arrivalAfterLimit', { time: data.limit, code: data.workMode?.code ?? '' })
-    if (data?.code === 'ARRIVAL_ON_SITE_ONLY') return t('onSiteOnly', { label: data.workMode?.label ?? '' })
+    if (data?.code === 'ARRIVAL_ON_SITE_ONLY') {
+      return data.workMode ? t('onSiteOnly', { label: data.workMode.label }) : t('onSiteOnlyCompany')
+    }
     return data?.error || t('errorValidation')
   }
 
@@ -386,7 +391,9 @@ export default function ClockPage() {
             const errorData: any = await (res as Response).json().catch(() => ({}))
             showToast(
               errorData?.code === 'DEPARTURE_ON_SITE_ONLY'
-                ? t('departureOnSiteOnly', { label: errorData.workMode?.label ?? '' })
+                ? (errorData.workMode
+                  ? t('departureOnSiteOnly', { label: errorData.workMode.label })
+                  : t('departureOnSiteOnlyCompany'))
                 : errorData.error || t('errorValidation'),
               'error',
             )
@@ -628,6 +635,13 @@ export default function ClockPage() {
             {departureOnSiteOnly && openWorkMode && (
               <p className="text-sm text-center text-[var(--pp-muted)]">
                 {t('departureOnSiteOnly', { label: openWorkMode.label })}{' '}
+                <Link href="/qr" className="font-semibold text-[var(--pp-pos)] underline">{t('scanQr')}</Link>
+              </p>
+            )}
+
+            {companyOnSiteOnly && !onSiteOnly && !departureOnSiteOnly && (
+              <p className="text-sm text-center text-[var(--pp-muted)]">
+                {t(isClockedIn ? 'departureOnSiteOnlyCompany' : 'onSiteOnlyCompany')}{' '}
                 <Link href="/qr" className="font-semibold text-[var(--pp-pos)] underline">{t('scanQr')}</Link>
               </p>
             )}

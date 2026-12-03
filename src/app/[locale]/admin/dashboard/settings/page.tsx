@@ -66,7 +66,7 @@ export default function SettingsPage() {
     presenceForManagers: boolean; presenceForEmployees: boolean; mealBreakEnabled: boolean
   } | null>(null)
   const [presenceSaving, setPresenceSaving] = useState(false)
-  const [qrSettings, setQrSettings] = useState<{ hasAccess: boolean; qrAccountOnly: boolean } | null>(null)
+  const [qrSettings, setQrSettings] = useState<{ hasAccess: boolean; qrAccountOnly: boolean; clockOnSiteOnly: boolean } | null>(null)
   const [qrSaving, setQrSaving] = useState(false)
 
   useEffect(() => {
@@ -184,17 +184,17 @@ export default function SettingsPage() {
     setPresenceSaving(false)
   }
 
-  const handleQrAccountOnlyToggle = async () => {
+  const handleQrToggle = async (field: 'qrAccountOnly' | 'clockOnSiteOnly') => {
     if (!qrSettings) return
     setQrSaving(true)
-    const newValue = !qrSettings.qrAccountOnly
+    const newValue = !qrSettings[field]
     const res = await fetch('/api/admin/qr/settings', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ qrAccountOnly: newValue }),
+      body: JSON.stringify({ [field]: newValue }),
     })
     if (res.ok) {
-      setQrSettings(prev => prev ? { ...prev, qrAccountOnly: newValue } : prev)
+      setQrSettings(prev => prev ? { ...prev, [field]: newValue } : prev)
     }
     setQrSaving(false)
   }
@@ -605,25 +605,30 @@ export default function SettingsPage() {
         <Card>
           <h2 className="text-lg font-semibold text-[var(--pp-ink)] mb-1">{t('qrTitle')}</h2>
           <p className="text-xs text-[var(--pp-muted)] mb-4">{t('qrDesc')}</p>
-          <label className="flex items-center justify-between p-3 border border-[var(--pp-line)] rounded-lg cursor-pointer hover:bg-[var(--pp-bg2)] transition">
-            <div>
-              <p className="text-sm font-medium text-[var(--pp-ink)]">{t('qrAccountOnly')}</p>
-              <p className="text-xs text-[var(--pp-muted)]">{t('qrAccountOnlyDesc')}</p>
-            </div>
-            <button
-              onClick={handleQrAccountOnlyToggle}
-              disabled={qrSaving}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none disabled:opacity-50 shrink-0 ml-4 ${
-                qrSettings.qrAccountOnly ? 'bg-[var(--pp-pos-btn)]' : 'bg-[var(--pp-line)]'
-              }`}
-            >
-              <span
-                className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
-                  qrSettings.qrAccountOnly ? 'translate-x-6' : 'translate-x-1'
-                }`}
-              />
-            </button>
-          </label>
+          <div className="space-y-2">
+            {(['qrAccountOnly', 'clockOnSiteOnly'] as const).map(field => (
+              <label key={field} className="flex items-center justify-between p-3 border border-[var(--pp-line)] rounded-lg cursor-pointer hover:bg-[var(--pp-bg2)] transition">
+                <div>
+                  <p className="text-sm font-medium text-[var(--pp-ink)]">{t(field)}</p>
+                  <p className="text-xs text-[var(--pp-muted)]">{t(`${field}Desc`)}</p>
+                </div>
+                <button
+                  onClick={() => handleQrToggle(field)}
+                  disabled={qrSaving}
+                  aria-pressed={qrSettings[field]}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none disabled:opacity-50 shrink-0 ml-4 ${
+                    qrSettings[field] ? 'bg-[var(--pp-pos-btn)]' : 'bg-[var(--pp-line)]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${
+                      qrSettings[field] ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
+              </label>
+            ))}
+          </div>
         </Card>
       )}
 

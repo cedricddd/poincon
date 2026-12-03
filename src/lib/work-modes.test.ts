@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { parseWorkModeInput, checkDepartureAllowed } from '@/lib/work-modes'
+import { parseWorkModeInput, checkDepartureAllowed, checkCompanyOnSite } from '@/lib/work-modes'
 
 vi.mock('@/lib/prisma', () => ({ prisma: {} }))
 
@@ -26,5 +26,26 @@ describe('checkDepartureAllowed', () => {
     expect(checkDepartureAllowed(MAG, true)).toBeNull()
     expect(checkDepartureAllowed({ ...MAG, requireOnSiteDeparture: false }, false)).toBeNull()
     expect(checkDepartureAllowed(null, false)).toBeNull()
+  })
+})
+
+describe('checkCompanyOnSite', () => {
+  it('lets the app button through when the company setting is off', () => {
+    expect(checkCompanyOnSite(false, 'arrival')).toBeNull()
+    expect(checkCompanyOnSite(false, 'departure')).toBeNull()
+  })
+
+  it('refuses the arrival with ARRIVAL_ON_SITE_ONLY and no work code', () => {
+    const refused = checkCompanyOnSite(true, 'arrival')
+    expect(refused?.status).toBe(422)
+    expect(refused?.body.code).toBe('ARRIVAL_ON_SITE_ONLY')
+    expect(refused?.body).not.toHaveProperty('workMode')
+  })
+
+  it('refuses the departure with DEPARTURE_ON_SITE_ONLY and no work code', () => {
+    const refused = checkCompanyOnSite(true, 'departure')
+    expect(refused?.status).toBe(422)
+    expect(refused?.body.code).toBe('DEPARTURE_ON_SITE_ONLY')
+    expect(refused?.body).not.toHaveProperty('workMode')
   })
 })

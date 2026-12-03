@@ -4,7 +4,7 @@ import { logAudit } from '@/lib/audit'
 import { dispatchWebhookSafe } from '@/lib/webhook'
 import { closeClockRecord, brusselsDayRange } from '@/lib/clock'
 import { isUserActive } from '@/lib/user-status'
-import { resolveWorkMode, checkArrivalAllowed, checkDepartureAllowed } from '@/lib/work-modes'
+import { resolveWorkMode, checkArrivalAllowed, checkDepartureAllowed, isCompanyOnSiteOnly, checkCompanyOnSite } from '@/lib/work-modes'
 import { NextRequest, NextResponse } from 'next/server'
 import { clientIp } from '@/lib/client-ip'
 
@@ -73,6 +73,12 @@ export async function POST(req: NextRequest) {
       where: { id: session.user.id },
       select: { companyId: true },
     })
+
+    // Company setting: clocking only through the kiosk / site QR, the app button is refused.
+    const companyRefused = checkCompanyOnSite(await isCompanyOnSiteOnly(user?.companyId), 'arrival')
+    if (companyRefused) {
+      return NextResponse.json(companyRefused.body, { status: companyRefused.status })
+    }
 
     // SECURITY: Reject siteId that doesn't belong to the user's own company (cross-tenant IDOR)
     if (siteId) {
@@ -160,6 +166,15 @@ export async function PATCH(req: NextRequest) {
         { error: 'Record not found or not authorized' },
         { status: 403 }
       )
+    }
+
+    // Company setting: the departure of an open record must also go through the kiosk / site QR.
+    if (!existingRecord.departureTime) {
+      const owner = await prisma.user.findUnique({ where: { id: session.user.id }, select: { companyId: true } })
+      const companyRefused = checkCompanyOnSite(await isCompanyOnSiteOnly(owner?.companyId), 'departure')
+      if (companyRefused) {
+        return NextResponse.json(companyRefused.body, { status: companyRefused.status })
+      }
     }
 
     // The app button is off-site: the code the record was clocked with may require the tablet / site QR.

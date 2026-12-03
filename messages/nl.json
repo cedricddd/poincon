@@ -299,6 +299,8 @@
     "arrivalAfterLimit": "Aankomst niet mogelijk na {time} met {code}. Kies een andere code (bijvoorbeeld missie) of neem contact op met uw leidinggevende.",
     "onSiteOnly": "Voor {label} registreert u uw aankomst met de QR-code van de site of de terminal.",
     "departureOnSiteOnly": "Voor {label} registreert u uw vertrek met de QR-code van de site of de terminal.",
+    "onSiteOnlyCompany": "Registreer uw aankomst met de QR-code van de terminal.",
+    "departureOnSiteOnlyCompany": "Registreer uw vertrek met de QR-code van de terminal.",
     "scanQr": "QR-code scannen",
     "errorBreakStart": "Fout bij het starten van de pauze",
     "errorBreakEnd": "Fout bij het beëindigen van de pauze",
@@ -676,7 +678,9 @@
     "qrTitle": "QR-code prikken",
     "qrDesc": "Telefoons die aangemeld zijn bij een ander bedrijf kunnen uw QR-codes nooit gebruiken.",
     "qrAccountOnly": "QR voorbehouden aan Pointon-accounts",
-    "qrAccountOnlyDesc": "Werknemers moeten op hun telefoon aangemeld zijn bij Pointon. De pincode wordt niet meer gevraagd: ze prikken met één tik. Aanbevolen voor grote teams. Uitgeschakeld: elke telefoon kan scannen en prikken met een pincode."
+    "qrAccountOnlyDesc": "Werknemers moeten op hun telefoon aangemeld zijn bij Pointon. De pincode wordt niet meer gevraagd: ze prikken met één tik. Aanbevolen voor grote teams. Uitgeschakeld: elke telefoon kan scannen en prikken met een pincode.",
+    "clockOnSiteOnly": "Alleen prikken aan de terminal",
+    "clockOnSiteOnlyDesc": "Werknemers kunnen niet meer prikken met de knop van de app: aankomst en vertrek worden geregistreerd door de QR-code van de terminal of de site te scannen. Uitgeschakeld: de knop van de app blijft beschikbaar."
   },
   "legal": {
     "privacy": "Privacy",

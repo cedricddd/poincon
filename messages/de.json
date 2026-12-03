@@ -299,6 +299,8 @@
     "arrivalAfterLimit": "Einstempeln nach {time} mit {code} nicht möglich. Wählen Sie einen anderen Code (zum Beispiel Mission) oder wenden Sie sich an Ihren Vorgesetzten.",
     "onSiteOnly": "Für {label} stempeln Sie Ihre Ankunft mit dem QR-Code des Standorts oder am Terminal ein.",
     "departureOnSiteOnly": "Für {label} stempeln Sie Ihr Gehen mit dem QR-Code des Standorts oder am Terminal aus.",
+    "onSiteOnlyCompany": "Stempeln Sie Ihr Kommen mit dem QR-Code des Terminals.",
+    "departureOnSiteOnlyCompany": "Stempeln Sie Ihr Gehen mit dem QR-Code des Terminals.",
     "scanQr": "QR-Code scannen",
     "errorBreakStart": "Fehler beim Starten der Pause",
     "errorBreakEnd": "Fehler beim Beenden der Pause",
@@ -676,7 +678,9 @@
     "qrTitle": "QR-Code-Zeiterfassung",
     "qrDesc": "Bei einem anderen Unternehmen angemeldete Telefone können Ihre QR-Codes nie verwenden.",
     "qrAccountOnly": "QR auf Pointon-Konten beschränken",
-    "qrAccountOnlyDesc": "Mitarbeiter müssen auf ihrem Telefon bei Pointon angemeldet sein. Keine PIN mehr nötig: sie stempeln mit einem Tipp. Empfohlen für große Teams. Aus: jedes Telefon kann scannen und mit PIN stempeln."
+    "qrAccountOnlyDesc": "Mitarbeiter müssen auf ihrem Telefon bei Pointon angemeldet sein. Keine PIN mehr nötig: sie stempeln mit einem Tipp. Empfohlen für große Teams. Aus: jedes Telefon kann scannen und mit PIN stempeln.",
+    "clockOnSiteOnly": "Nur am Terminal stempeln",
+    "clockOnSiteOnlyDesc": "Mitarbeiter können nicht mehr mit der Schaltfläche der App stempeln: Kommen und Gehen werden durch Scannen des QR-Codes des Terminals oder Standorts erfasst. Aus: die Schaltfläche der App bleibt verfügbar."
   },
   "legal": {
     "privacy": "Datenschutz",

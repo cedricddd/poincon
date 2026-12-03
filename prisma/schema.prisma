@@ -180,6 +180,7 @@ model Company {
   presenceForEmployees Boolean         @default(true)
   mealBreakEnabled     Boolean         @default(false)
   qrAccountOnly        Boolean         @default(false) // QR pointage : identité par la session Pointon, sans PIN
+  clockOnSiteOnly      Boolean         @default(false) // app button refused: arrival & departure only through a site QR code or the kiosk
   auditLogRetentionYears Int           @default(5) // addon_rgpd_export — modifiable 1-10 ans, 5 = durée légale de conservation
   createdAt             DateTime        @default(now())
   updatedAt             DateTime        @updatedAt
