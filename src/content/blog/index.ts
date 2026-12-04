@@ -36,20 +36,26 @@ export const BLOG_REGISTRY: BlogRegistryEntry[] = [
   },
   {
     slug: 'pointeuse-biometrique-belgique',
+    localizedSlugs: { nl: 'biometrische-prikklok-belgie' },
     locales: {
       fr: () => import('./pointeuse-biometrique-belgique/fr'),
+      nl: () => import('./pointeuse-biometrique-belgique/nl'),
     },
   },
   {
     slug: 'pointeuse-rgpd-belgique',
+    localizedSlugs: { nl: 'prikklok-gdpr-belgie' },
     locales: {
       fr: () => import('./pointeuse-rgpd-belgique/fr'),
+      nl: () => import('./pointeuse-rgpd-belgique/nl'),
     },
   },
   {
     slug: 'enregistrer-temps-travail-methodes',
+    localizedSlugs: { nl: 'tijdsregistratie-methode-kiezen' },
     locales: {
       fr: () => import('./enregistrer-temps-travail-methodes/fr'),
+      nl: () => import('./enregistrer-temps-travail-methodes/nl'),
     },
   },
 ]

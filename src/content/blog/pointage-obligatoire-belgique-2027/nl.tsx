@@ -191,6 +191,22 @@ export default function Body() {
         <Link href="/comparaison">Vergelijk de oplossingen</Link>.
       </Callout>
 
+      <h2>Meer lezen</h2>
+      <ul>
+        <li>
+          <Link href="/blog/tijdsregistratie-methode-kiezen">Arbeidstijd registreren: welke methode kiezen?</Link>
+        </li>
+        <li>
+          <Link href="/blog/mobiele-prikklok-smartphone">Prikklok op smartphone: app, QR-code of tablet?</Link>
+        </li>
+        <li>
+          <Link href="/blog/prikklok-gdpr-belgie">Prikklok en GDPR in België: gps, biometrie en privacy</Link>
+        </li>
+        <li>
+          <Link href="/blog/biometrische-prikklok-belgie">Biometrische prikklok: wat zegt de wet in België?</Link>
+        </li>
+      </ul>
+
       <h2>Bronnen</h2>
       <ul>
         <li>

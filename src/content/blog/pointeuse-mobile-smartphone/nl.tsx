@@ -204,6 +204,12 @@ export default function Body() {
             Verplichte tijdregistratie in België (2027): wat zegt de wet?
           </Link>
         </li>
+        <li>
+          <Link href="/blog/tijdsregistratie-methode-kiezen">Arbeidstijd registreren: welke methode kiezen?</Link>
+        </li>
+        <li>
+          <Link href="/blog/prikklok-gdpr-belgie">Prikklok en GDPR in België: gps, biometrie en privacy</Link>
+        </li>
       </ul>
 
       <h2>Bronnen</h2>

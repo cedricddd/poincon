@@ -44,8 +44,8 @@ export default function Body() {
             <strong>Libre choix</strong> de la méthode — tant que le système est objectif, fiable et accessible.
           </li>
           <li>
-            <strong>Excel ou papier</strong> : autorisé, mais faible sur l&apos;objectivité et la fiabilité. Huit
-            entreprises belges sur dix en sont encore là.
+            <strong>Excel ou papier</strong> : autorisé, mais faible sur l&apos;objectivité et la fiabilité. Plus
+            d&apos;un tiers des entreprises belges qui enregistrent le temps en sont encore là.
           </li>
           <li>
             Le système peut n&apos;enregistrer que les <strong>écarts</strong> par rapport à l&apos;horaire prévu.
@@ -134,8 +134,9 @@ export default function Body() {
         et l&apos;heure y est saisie manuellement — donc déclarative, pas objective.
       </p>
       <p>
-        Or huit entreprises belges sur dix utilisent encore un système traditionnel de ce type. Beaucoup
-        devront changer d&apos;ici 2027 pour un dispositif qui horodate réellement et trace les corrections.
+        Or plus d&apos;un tiers des entreprises belges qui enregistrent le temps de travail le font encore sur
+        Excel (22 %) ou sur papier (14 %), selon une étude de SD Worx et Protime de 2019. Beaucoup devront changer
+        d&apos;ici 2027 pour un dispositif qui horodate réellement et trace les corrections.
       </p>
 
       <h2>Comment choisir</h2>
@@ -182,10 +183,11 @@ export default function Body() {
       <h2>Sources</h2>
       <ul>
         <li>
-          HRmagazine —{' '}
-          <a href="https://hrmagazine.be/fr/posts/enregistrement-des-temps-de-travail-la-pointeuse-regne-toujours" rel="nofollow noopener" target="_blank">
-            « Enregistrement des temps de travail : la pointeuse règne toujours »
-          </a>
+          SD Worx et Protime —{' '}
+          <a href="https://cdn.uc.assets.prezly.com/17ffdd96-3aaf-4f2a-b6e9-5de58afeb968/-/inline/no/Tijdsregistratie%20op%20het%20werk,%20is%20de%20prikklok%20pass%C3%A9.pdf" rel="nofollow noopener" target="_blank">
+            « Tijdsregistratie op het werk: is de prikklok passé? »
+          </a>{' '}
+          (communiqué en néerlandais, 3 décembre 2019)
         </li>
         <li>
           Securex —{' '}
@@ -201,7 +203,7 @@ export default function Body() {
         </li>
       </ul>
 
-      <p className="blog-prose__note">Dernière vérification : 7 septembre 2026.</p>
+      <p className="blog-prose__note">Dernière vérification : 7 septembre 2026. Source de l&apos;étude SD Worx et Protime corrigée le 4 décembre 2026.</p>
     </>
   )
 }
