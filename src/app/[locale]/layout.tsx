@@ -10,6 +10,7 @@ import { Providers } from '../providers'
 import { auth } from '@/auth'
 import { CookieBanner } from '@/components/CookieBanner'
 import { GoogleAdsTag } from '@/components/GoogleAdsTag'
+import { AttributionCapture } from '@/components/AttributionCapture'
 import { ServiceWorkerRegistration } from '@/components/ServiceWorkerRegistration'
 import '../globals.css'
 
@@ -210,6 +211,7 @@ export default async function LocaleLayout({
           </Providers>
           <CookieBanner />
           <GoogleAdsTag nonce={nonce} />
+          <AttributionCapture />
           <ServiceWorkerRegistration />
         </NextIntlClientProvider>
       </body>

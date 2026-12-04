@@ -1,5 +1,6 @@
 import nodemailer, { type SendMailOptions, type Transporter } from 'nodemailer'
 import { getTranslations } from 'next-intl/server'
+import { describeAttribution, type SignupAttribution } from '@/lib/attribution'
 
 // SMTP settings come from the environment so the provider (our Mailcow, or any
 // relay) can be switched without touching the code.
@@ -352,10 +353,17 @@ export async function sendNewCompanyNotification(params: {
   adminEmail: string
   vatNumber: string
   companyId: string
+  attribution?: SignupAttribution | null
 }) {
   if (!isMailConfigured()) return
 
-  const { companyName, adminName, adminEmail, vatNumber, companyId } = params
+  const { companyId } = params
+  // Every field comes from the public signup form: escape before building HTML.
+  const companyName = escapeHtml(params.companyName)
+  const adminName = escapeHtml(params.adminName)
+  const adminEmail = escapeHtml(params.adminEmail)
+  const vatNumber = escapeHtml(params.vatNumber)
+  const origin = escapeHtml(describeAttribution(params.attribution ?? null))
   const appUrl = process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
   const notifyEmail = process.env.SUPER_ADMIN_NOTIFY_EMAIL ?? 'cedric@pointon.be'
   const date = new Date().toLocaleString('fr-BE', { dateStyle: 'full', timeStyle: 'short' })
@@ -376,6 +384,7 @@ export async function sendNewCompanyNotification(params: {
           <tr><td style="padding:8px 0;color:#64748b;">Email</td><td style="padding:8px 0;color:#0f172a;">${adminEmail}</td></tr>
           <tr><td style="padding:8px 0;color:#64748b;">TVA</td><td style="padding:8px 0;color:#0f172a;">${vatNumber || 'non renseignée'}</td></tr>
           <tr><td style="padding:8px 0;color:#64748b;">Date</td><td style="padding:8px 0;color:#0f172a;">${date}</td></tr>
+          <tr><td style="padding:8px 0;color:#64748b;">Origine</td><td style="padding:8px 0;color:#0f172a;">${origin}</td></tr>
           <tr><td style="padding:8px 0;color:#64748b;">Plan</td><td style="padding:8px 0;"><span style="background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;">FREE</span></td></tr>
         </table>
 
@@ -391,7 +400,7 @@ export async function sendNewCompanyNotification(params: {
 
   await sendRawMail({
     to: notifyEmail,
-    subject: `🆕 Nouvelle société : ${companyName}`,
+    subject: `🆕 Nouvelle société : ${params.companyName}`, // plain-text header: unescaped
     html,
   })
 }

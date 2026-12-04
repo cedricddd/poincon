@@ -8,6 +8,7 @@ import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Logo } from '@/components/Logo'
 import { fireSignupConversion } from '@/components/GoogleAdsTag'
+import { getLandingAttribution } from '@/lib/attribution'
 
 export default function SignupPage() {
   const t = useTranslations('auth.signup')
@@ -32,7 +33,14 @@ export default function SignupPage() {
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ firstName, lastName, email, password, companyName }),
+        body: JSON.stringify({
+          firstName,
+          lastName,
+          email,
+          password,
+          companyName,
+          attribution: getLandingAttribution(),
+        }),
       })
 
       const data = await res.json()

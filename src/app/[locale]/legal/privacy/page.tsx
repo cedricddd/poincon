@@ -87,7 +87,7 @@ export default function PrivacyPage() {
               },
               {
                 title: 'Données de navigation',
-                items: ['Adresse IP (logs serveur)', 'Type de navigateur (User-Agent)', "Actions dans l'application (audit trail)"],
+                items: ['Adresse IP (logs serveur)', 'Type de navigateur (User-Agent)', "Actions dans l'application (audit trail)", "Origine de l'inscription : annonce, moteur de recherche ou site référent, paramètres utm_* et page d'arrivée (lus dans l'adresse de la page, sans cookie ni identifiant publicitaire)"],
               },
               {
                 title: 'Données de facturation',
@@ -123,6 +123,7 @@ export default function PrivacyPage() {
                   ['Audit trail et sécurité', 'Intérêt légitime'],
                   ['Surveillance des erreurs techniques (Sentry)', 'Intérêt légitime'],
                   ['Amélioration du service', 'Intérêt légitime'],
+                  ["Mesure de l'origine des inscriptions", 'Intérêt légitime'],
                 ].map(([fin, base]) => (
                   <tr key={fin} className="border-b border-[var(--pp-line)]">
                     <td className="p-3 border border-[var(--pp-line)]">{fin}</td>

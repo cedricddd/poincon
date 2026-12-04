@@ -8,6 +8,7 @@ import { isDisposableEmail } from '@/lib/disposable-email'
 import { normalizeEmail } from '@/lib/email'
 import { logAudit, requestMeta } from '@/lib/audit'
 import { clientIp } from '@/lib/client-ip'
+import { sanitizeAttribution } from '@/lib/attribution'
 
 export async function POST(req: NextRequest) {
   try {
@@ -24,6 +25,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const { firstName, lastName, password, companyName } = body
     const email = typeof body.email === 'string' ? normalizeEmail(body.email) : ''
+    const attribution = sanitizeAttribution(body.attribution)
 
     if (!firstName || !lastName || !email || !password || !companyName) {
       return NextResponse.json(
@@ -95,6 +97,7 @@ export async function POST(req: NextRequest) {
           contactEmail: email,
           adminId: user.id,
           planId: freePlan.id,
+          ...(attribution ? { signupAttribution: { ...attribution } } : {}),
         },
       })
 
@@ -124,6 +127,7 @@ export async function POST(req: NextRequest) {
         adminEmail: email,
         vatNumber: '',
         companyId: company.id,
+        attribution,
       }),
     ]).catch((err) => console.error('Registration email error:', err))
 
