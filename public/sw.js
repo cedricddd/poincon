@@ -1,6 +1,8 @@
-const CACHE_NAME = 'pointon-app-v1'
+// v2: v1 cached third-party scripts and pixels (Google tag) cache-first; bumping
+// the names makes `activate` delete those stale entries.
+const CACHE_NAME = 'pointon-app-v2'
 const API_CACHE = 'pointon-api-v1'
-const IMAGE_CACHE = 'pointon-images-v1'
+const IMAGE_CACHE = 'pointon-images-v2'
 
 // Uniquement les vrais fichiers statiques (pas les pages SSR Next.js)
 const STATIC = [
@@ -38,6 +40,11 @@ self.addEventListener('fetch', e => {
   if (!request.url.startsWith('http')) return
 
   const url = new URL(request.url)
+
+  // Leave third-party requests (Google tag, conversion pixels and beacons) to
+  // the browser: caching them froze gtag.js for returning visitors, and the
+  // offline fallbacks below swallowed failed conversion hits.
+  if (url.origin !== self.location.origin) return
 
   // API: network-first, cache on success
   if (url.pathname.startsWith('/api/')) {

@@ -3,27 +3,13 @@ import { auth } from '@/auth'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
 import { apiBlockedForUnverifiedAdmin } from '@/lib/two-factor-gate'
+import { buildCSP } from '@/lib/csp'
 
 const TWO_FA_UI_PATHS = ['/2fa/setup', '/2fa/challenge']
 const PROTECTED_PATHS = ['/app', '/admin', '/super-admin']
 const LOCALES = routing.locales as readonly string[]
 
 const handleI18nRouting = createMiddleware(routing)
-
-function buildCSP(nonce: string): string {
-  const isDev = process.env.NODE_ENV !== 'production'
-  return [
-    "default-src 'self'",
-    isDev
-      ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
-      : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com`,
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.g.doubleclick.net",
-    "font-src 'self'",
-    "connect-src 'self' https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google.com https://*.g.doubleclick.net",
-    "frame-ancestors 'self'",
-  ].join('; ')
-}
 
 export default auth((req) => {
   const { pathname } = req.nextUrl
