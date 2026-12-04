@@ -3,20 +3,27 @@ import { Link } from '@/i18n/navigation'
 import { Callout, KeyTakeaway } from '../_components'
 
 export const meta: BlogMeta = {
-  title: 'Pointeuse biométrique en Belgique : est-ce légal ?',
+  title: 'Pointeuse biométrique : la réglementation en Belgique',
   description:
-    "Empreinte digitale, reconnaissance faciale : ce que dit le RGPD, l'amende de 45 000 € infligée en 2024, et que faire si vous avez déjà une pointeuse biométrique.",
+    "Pointeuse à empreinte digitale ou à reconnaissance faciale : comment elle fonctionne, ce que dit le RGPD, l'amende de 45 000 € et les alternatives légales.",
   publishedAt: '2026-10-02',
-  updatedAt: '2026-10-02',
+  updatedAt: '2026-12-04',
   keywords: [
     'pointeuse biométrique',
     'pointeuse biométrique réglementation',
     'pointage biométrique',
+    'système de pointage biométrique',
     'pointeuse empreinte digitale',
+    'pointage par empreinte digitale',
     'pointeuse reconnaissance faciale',
+    'pointeuse faciale',
     'pointeuse biométrique belgique',
   ],
   faq: [
+    {
+      q: 'Comment fonctionne une pointeuse biométrique ?',
+      a: "À l'inscription, l'appareil mesure l'empreinte ou le visage du travailleur et en tire un gabarit, une suite de chiffres qui le décrit. À chaque pointage, il refait la mesure, la compare aux gabarits enregistrés et note l'heure au nom de la personne reconnue.",
+    },
     {
       q: 'Une pointeuse biométrique est-elle interdite en Belgique ?',
       a: "Pas formellement, mais elle est en pratique presque impossible à justifier pour enregistrer le temps de travail. Les données biométriques sont interdites de traitement sauf exception (article 9 du RGPD), le consentement d'un travailleur n'est pas considéré comme libre, et aucune loi belge ne prévoit la biométrie pour la gestion des horaires.",
@@ -32,6 +39,14 @@ export const meta: BlogMeta = {
     {
       q: 'Que faire si on utilise déjà une pointeuse à empreinte ?',
       a: "Passer à une méthode non biométrique (badge, code personnel, application), supprimer les gabarits biométriques enregistrés, et mettre à jour l'information donnée aux travailleurs et le registre des traitements. Beaucoup d'appareils biométriques acceptent aussi un badge ou un code.",
+    },
+    {
+      q: 'Et en France, la pointeuse biométrique est-elle autorisée ?',
+      a: "Non plus pour la gestion des horaires. La CNIL exclut depuis 2012 la biométrie pour contrôler les horaires des salariés et a déjà sanctionné un employeur pour un pointage par empreinte digitale.",
+    },
+    {
+      q: 'Quelle alternative à une pointeuse biométrique ?',
+      a: "Un code personnel sur une borne partagée, une application sur smartphone ou un QR code affiché sur le lieu de travail. Avec un horodatage côté serveur et un journal des corrections, ils limitent la fraude sans traiter de donnée biométrique.",
     },
   ],
 }
@@ -69,21 +84,34 @@ export default function Body() {
         attendue pour 2027</Link>, beaucoup d&apos;entreprises vont se poser la question.
       </p>
 
-      <h2>Qu&apos;est-ce qu&apos;une donnée biométrique ?</h2>
+      <h2>Comment fonctionne une pointeuse biométrique ?</h2>
       <p>
-        Le RGPD définit les données biométriques comme des données issues d&apos;un traitement technique
-        spécifique des caractéristiques physiques d&apos;une personne, qui permettent de l&apos;
-        <strong>identifier de manière unique</strong>. Pour une pointeuse, cela couvre :
+        Un système de pointage biométrique reconnaît le travailleur à une partie de son corps plutôt qu&apos;à
+        un badge ou à un code. Il fonctionne en deux temps :
       </p>
+      <ol>
+        <li>
+          <strong>L&apos;enrôlement</strong> : à l&apos;arrivée du travailleur, l&apos;appareil scanne son empreinte
+          ou son visage et en tire un <strong>gabarit</strong>, une suite de chiffres qui décrit ses traits
+          particuliers. Ce gabarit est enregistré dans la pointeuse ou dans le logiciel qui l&apos;accompagne.
+        </li>
+        <li>
+          <strong>Le pointage</strong> : à chaque passage, l&apos;appareil refait la mesure, la compare aux
+          gabarits enregistrés et note l&apos;heure d&apos;arrivée ou de départ au nom de la personne reconnue.
+        </li>
+      </ol>
+      <p>Les modèles courants utilisent :</p>
       <ul>
-        <li>l&apos;empreinte digitale ;</li>
-        <li>la reconnaissance faciale ;</li>
+        <li>l&apos;<strong>empreinte digitale</strong>, la plus répandue et la moins chère ;</li>
+        <li>la <strong>reconnaissance faciale</strong>, sans contact, souvent sur tablette ;</li>
         <li>le réseau veineux de la paume ou du doigt ;</li>
-        <li>l&apos;iris.</li>
+        <li>l&apos;iris, plus rare.</li>
       </ul>
       <p>
-        Peu importe que l&apos;appareil stocke une image ou un simple « gabarit » chiffré : dès qu&apos;il sert à
-        reconnaître la personne, c&apos;est une donnée biométrique.
+        Pour le RGPD, toutes ces informations sont des <strong>données biométriques</strong> : elles proviennent
+        d&apos;un traitement technique des caractéristiques physiques d&apos;une personne et permettent de
+        l&apos;identifier de manière unique. Peu importe que l&apos;appareil garde une image ou un simple gabarit
+        chiffré : dès qu&apos;il sert à reconnaître quelqu&apos;un, c&apos;est une donnée biométrique.
       </p>
 
       <h2>Pourquoi c&apos;est interdit par principe</h2>
@@ -103,6 +131,15 @@ export default function Body() {
           toujours requise » au travail.
         </li>
       </ul>
+
+      <h2>Empreinte digitale ou reconnaissance faciale : la même règle</h2>
+      <p>
+        Les pointeuses faciales sont souvent présentées comme plus modernes ou plus hygiéniques que le lecteur
+        d&apos;empreinte. Juridiquement, elles ne changent rien : un visage analysé pour identifier une personne
+        est une donnée biométrique, exactement comme une empreinte digitale. Les deux tombent sous
+        l&apos;article 9 du RGPD, avec les mêmes interdictions et les mêmes exceptions introuvables pour un
+        simple pointage.
+      </p>
 
       <h2>La décision de l&apos;APD du 6 septembre 2024 : 45 000 € d&apos;amende</h2>
       <p>
@@ -160,6 +197,21 @@ export default function Body() {
         toute façon disposer d&apos;une alternative, la biométrie n&apos;apporte plus grand-chose.
       </p>
 
+      <h2>Et en France ?</h2>
+      <p>
+        La règle est la même. La{' '}
+        <a
+          href="https://cnil.fr/fr/acces-locaux-controle-des-horaires-au-travail"
+          rel="nofollow noopener"
+          target="_blank"
+        >
+          CNIL
+        </a>{' '}
+        exclut depuis 2012 l&apos;usage de la biométrie pour contrôler les horaires des salariés. En 2018, elle
+        a infligé une amende de 10 000 € à une entreprise qui faisait pointer son personnel par
+        empreinte digitale et lui a demandé de supprimer les données collectées.
+      </p>
+
       <h2>Vous avez déjà une pointeuse biométrique ? Que faire</h2>
       <ol>
         <li>
@@ -183,13 +235,44 @@ export default function Body() {
         </li>
       </ol>
 
-      <h2>Et la fraude au pointage ?</h2>
+      <h2>Quelles alternatives à la pointeuse biométrique ?</h2>
       <p>
-        C&apos;est l&apos;argument principal de la biométrie : empêcher un collègue de pointer pour un autre. En
-        pratique, des mesures simples réduisent fortement ce risque :
+        L&apos;argument principal de la biométrie, c&apos;est d&apos;empêcher un collègue de pointer pour un
+        autre. D&apos;autres méthodes atteignent ce but sans donnée biométrique :
       </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Méthode</th>
+            <th>Pour qui</th>
+            <th>Ce qui limite la fraude</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Code personnel sur une borne</td>
+            <td>Atelier, magasin, bureau avec une entrée</td>
+            <td>Un code par personne, qui ne se prête pas comme un badge</td>
+          </tr>
+          <tr>
+            <td>QR code affiché sur le site</td>
+            <td>Chantiers, sites clients, plusieurs lieux</td>
+            <td>Un QR qui change toutes les quelques secondes : une photo envoyée par message ne sert à rien, il faut être sur place</td>
+          </tr>
+          <tr>
+            <td>Application sur smartphone</td>
+            <td>Équipes mobiles, télétravail</td>
+            <td>Compte personnel protégé par mot de passe</td>
+          </tr>
+          <tr>
+            <td>Badge</td>
+            <td>Sites déjà équipés de lecteurs</td>
+            <td>Peu de chose : un badge se prête facilement</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Quelle que soit la méthode, ajoutez :</p>
       <ul>
-        <li>un <strong>code personnel</strong> par travailleur, plutôt qu&apos;un badge qu&apos;on peut prêter ;</li>
         <li>un <strong>horodatage côté serveur</strong>, qu&apos;on ne peut pas modifier depuis l&apos;appareil ;</li>
         <li>
           un <strong>journal d&apos;audit</strong> qui garde la trace de chaque correction : qui l&apos;a faite,
@@ -204,8 +287,9 @@ export default function Body() {
 
       <Callout>
         Pointon fonctionne <strong>sans biométrie et sans GPS</strong> : code personnel sur une borne partagée,
-        application sur smartphone, horodatage côté serveur et journal d&apos;audit.{' '}
-        <Link href="/comparaison">Comparer les solutions</Link>.
+        QR code dynamique sur site, application sur smartphone, horodatage côté serveur et journal d&apos;audit.
+        Vous pouvez l&apos;essayer gratuitement, sans carte bancaire :{' '}
+        <Link href="/signup">créer un compte</Link> ou <Link href="/comparaison">comparer les solutions</Link>.
       </Callout>
 
       <h2>Pour aller plus loin</h2>
@@ -243,6 +327,16 @@ export default function Body() {
             target="_blank"
           >
             Recommandation 01/2021 du 1ᵉʳ décembre 2021 relative au traitement de données biométriques
+          </a>
+        </li>
+        <li>
+          CNIL —{' '}
+          <a
+            href="https://cnil.fr/fr/acces-locaux-controle-des-horaires-au-travail"
+            rel="nofollow noopener"
+            target="_blank"
+          >
+            « L&apos;accès aux locaux et le contrôle des horaires sur le lieu de travail »
           </a>
         </li>
         <li>
