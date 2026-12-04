@@ -3,14 +3,17 @@ import { Link } from '@/i18n/navigation'
 import { Callout, KeyTakeaway } from '../_components'
 
 export const meta: BlogMeta = {
-  title: 'Mobiele prikklok: smartphone, QR-code of tablet?',
+  title: 'Prikklok op smartphone: app, QR-code of tablet voor uw team?',
   description:
-    'Bouw, schoonmaak, thuiszorg: hoe laat u een mobiel team prikken in België? De 3 methodes vergeleken, waarom zonder gps, en de valkuilen.',
+    'Mobiele prikklok of tikklok op de smartphone voor bouw, schoonmaak of thuiszorg: de 3 methodes vergeleken, zonder gps, en de valkuilen.',
   publishedAt: '2026-09-24',
   updatedAt: '2026-09-24',
   keywords: [
     'mobiele prikklok',
     'prikklok smartphone',
+    'prikklok op smartphone',
+    'mobiele tikklok',
+    'draagbare prikklok',
     'tijdregistratie app',
     'tijdregistratie bouwwerf',
     'prikklok zonder gps',
