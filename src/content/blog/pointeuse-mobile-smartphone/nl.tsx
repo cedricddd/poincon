@@ -5,15 +5,17 @@ import { Callout, KeyTakeaway } from '../_components'
 export const meta: BlogMeta = {
   title: 'Prikklok op smartphone: app, QR-code of tablet voor uw team?',
   description:
-    'Mobiele prikklok of tikklok op de smartphone voor bouw, schoonmaak of thuiszorg: de 3 methodes vergeleken, zonder gps, en de valkuilen.',
+    'Mobiele prikklok of tikklok op de smartphone voor bouw, schoonmaak, horeca of thuiszorg: de methodes vergeleken, zonder gps, en de valkuilen.',
   publishedAt: '2026-09-24',
-  updatedAt: '2026-09-24',
+  updatedAt: '2026-12-04',
   keywords: [
     'mobiele prikklok',
     'prikklok smartphone',
     'prikklok op smartphone',
     'mobiele tikklok',
     'draagbare prikklok',
+    'prikklok horeca',
+    'tijdsregistratie horeca',
     'tijdregistratie app',
     'tijdregistratie bouwwerf',
     'prikklok zonder gps',
@@ -35,6 +37,10 @@ export const meta: BlogMeta = {
     {
       q: 'Moeten rondtrekkende werknemers vanaf 2027 hun tijd registreren?',
       a: 'Rondtrekkende werknemers behoren tot de waarschijnlijke uitzonderingen van de toekomstige Belgische wet, maar de definitieve lijst ligt nog niet vast. Veel “mobiele” teams (bouw, schoonmaak, thuiszorg) werken wel op vaste sites en zullen betrokken zijn.',
+    },
+    {
+      q: 'Mag een horecazaak een prikklok op smartphone gebruiken?',
+      a: 'Ja, maar wie de doelgroepvermindering voor de horeca toepast, moet het begin- en einduur van de aanwezigheid van het personeel dagelijks registreren via het geregistreerd kassasysteem (GKS) of via het alternatieve systeem van de RSZ (ASA). Een aparte prikklok vervangt die registratie niet, en ook de Dimona niet.',
     },
     {
       q: 'Vervangt een mobiele prikklok Checkin@Work?',
@@ -77,6 +83,9 @@ export default function Body() {
         </li>
         <li>
           <strong>Thuiszorg</strong>: prestaties bij de cliënten, zonder gemeenschappelijk kantoor.
+        </li>
+        <li>
+          <strong>Horeca en catering</strong>: shiften op wisselende uren, en voor catering of events vaak op locatie.
         </li>
         <li>
           <strong>Vertegenwoordigers, technici, koeriers</strong>: dagen onderweg.
@@ -168,6 +177,27 @@ export default function Body() {
         vervangt die melding niet.
       </Callout>
 
+      <h2>Prikklok in de horeca: wat met het kassasysteem?</h2>
+      <p>
+        In de horeca werkt het personeel in shiften, op wisselende uren en soms buiten de zaak: catering, events,
+        foodtrucks. Een prikklok op de smartphone of een tablet aan de personeelsingang is daar praktisch. Maar de
+        sector heeft al een eigen regel.
+      </p>
+      <p>
+        Wie de <strong>doelgroepvermindering voor de horeca</strong> toepast, moet voor alle personeelsleden van een
+        vestiging met horeca-activiteit dagelijks het <strong>begin- en einduur van de aanwezigheid</strong>{' '}
+        registreren via het <strong>geregistreerd kassasysteem (GKS)</strong> of via het{' '}
+        <strong>alternatieve systeem van aanwezigheidsregistratie (ASA)</strong> van de RSZ. Gelegenheidswerknemers
+        en flexi-jobbers die per dag in Dimona worden aangegeven met begin- en einduur, vallen daarbuiten. GKS en ASA
+        vervangen de Dimona niet.
+      </p>
+      <p>
+        Een aparte prikklok vervangt die registratie dus niet. Ze kan wel nuttig zijn naast het kassasysteem,
+        bijvoorbeeld voor teams die op locatie werken (catering, events) of om correcties en goedkeuringen bij te
+        houden. Of de registratie via het GKS ook volstaat voor de algemene verplichting van 2027, hangt af van de
+        definitieve wettekst.
+      </p>
+
       <h2>Valkuilen om te vermijden</h2>
       <ul>
         <li>
@@ -214,6 +244,16 @@ export default function Body() {
 
       <h2>Bronnen</h2>
       <ul>
+        <li>
+          RSZ —{' '}
+          <a
+            href="https://www.socialsecurity.be/employer/instructions/dmfa/nl/2026-3/instructions/deductions/structuralreduction_targetgroupreductions/horecanew.html"
+            rel="nofollow noopener"
+            target="_blank"
+          >
+            Administratieve instructies 2026/3: doelgroepvermindering horeca
+          </a>
+        </li>
         <li>
           Gegevensbeschermingsautoriteit —{' '}
           <a
