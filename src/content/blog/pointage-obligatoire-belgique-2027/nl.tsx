@@ -5,9 +5,9 @@ import { Callout, KeyTakeaway } from '../_components'
 export const meta: BlogMeta = {
   title: 'Verplichte tijdregistratie in België (2027): wat zegt de wet?',
   description:
-    'Tijdregistratie verplicht vanaf 1 januari 2027? Data, kleine ondernemingen, uitzonderingen en boetes: de stand van zaken (nov. 2026) en hoe u zich voorbereidt.',
+    'Tijdregistratie verplicht vanaf 1 januari 2027? Data, kleine ondernemingen, uitzonderingen en boetes: de stand van zaken (dec. 2026) en hoe u zich voorbereidt.',
   publishedAt: '2026-09-07',
-  updatedAt: '2026-11-30',
+  updatedAt: '2026-12-09',
   keywords: [
     'tijdregistratie verplicht 2027',
     'arbeidstijdregistratie 2027',
@@ -25,7 +25,7 @@ export const meta: BlogMeta = {
     },
     {
       q: 'Vanaf wanneer geldt de verplichting precies?',
-      a: 'De federale regering mikt op 1 januari 2027. Werkgevers zonder systeem op die datum zouden een overgangsperiode tot 31 maart 2027 krijgen om in orde te komen. Omdat de tekst nog niet gestemd is, kan die datum nog verschuiven.',
+      a: 'Het voorontwerp mikte op 1 januari 2027, met een overgangsperiode tot 31 maart 2027. Begin december 2026 is de tekst nog altijd niet goedgekeurd door de ministerraad en zou de minister van Werk die datum zelf onrealistisch hebben genoemd. Uitstel is waarschijnlijk, maar een nieuwe datum is nog niet aangekondigd.',
     },
     {
       q: 'Moet ik een fysieke prikklok kopen?',
@@ -52,16 +52,16 @@ export default function Body() {
       <KeyTakeaway>
         <ul>
           <li>
-            De verplichting om de arbeidstijd te registreren is <strong>gepland voor 1 januari 2027</strong>, met
+            Het voorontwerp plande de verplichting tot tijdsregistratie op <strong>1 januari 2027</strong>, met
             een overgangsperiode tot 31 maart 2027.
           </li>
           <li>
-            Vandaag (november 2026) is <strong>de Belgische wet niet gestemd, niet gepubliceerd</strong>: de
+            Vandaag (december 2026) is <strong>de Belgische wet niet gestemd, niet gepubliceerd</strong>: de
             tekst is nog een voorontwerp.
           </li>
           <li>
-            Door de federale begrotingscrisis van november 2026 is <strong>de timing onzeker</strong>: 1 januari
-            2027 is niet gegarandeerd.
+            1 januari 2027 is nu <strong>zeer onwaarschijnlijk</strong>: uitstel tekent zich af, maar een nieuwe
+            datum is nog niet vastgelegd.
           </li>
           <li>
             Ze zet het arrest van het Hof van Justitie van de EU uit 2019 om — het principe geldt dus
@@ -78,7 +78,7 @@ export default function Body() {
       <p>
         In Belgisch recht: nee. De wet die tijdsregistratie verplicht zal maken, is nog niet aangenomen. In
         Europees recht bestaat de verplichting daarentegen sinds 2019. België loopt gewoon achter met de omzetting
-        ervan in de eigen wetgeving, en het is die omzetting die voor 2027 is aangekondigd.
+        ervan in de eigen wetgeving, en het is die omzetting die voor 2027 is aangekondigd, zonder vaste datum op dit moment.
       </p>
 
       <h2>Wat de maatregel voorziet</h2>
@@ -105,7 +105,7 @@ export default function Body() {
         verplichting voor álle werknemers geldt. Verschillende buurlanden hebben al gelegifereerd; België nog niet.
       </p>
 
-      <h2>Waar staat de wet? (november 2026)</h2>
+      <h2>Waar staat de wet? (december 2026)</h2>
       <p>Het proces is opgestart, maar nog lang niet afgerond:</p>
       <ol>
         <li>
@@ -113,8 +113,8 @@ export default function Body() {
           van een algemene verplichting tot tijdsregistratie vanaf 2027.
         </li>
         <li>
-          Een <strong>voorontwerp van wet</strong> wordt voor advies voorgelegd aan de Nationale Arbeidsraad
-          (advies nr. 2462). De sociale partners brachten in het najaar van 2026 een verdeeld advies uit.
+          Een <strong>voorontwerp van wet</strong> wordt voor advies voorgelegd aan de Nationale
+          Arbeidsraad. De sociale partners brachten op 30 september 2026 een verdeeld advies uit.
         </li>
         <li>
           Op <strong>5 februari 2026</strong> wordt een voorstel van resolutie ingediend in de Kamer van
@@ -122,15 +122,21 @@ export default function Body() {
         </li>
         <li>
           Nog te komen: behandeling in de ministerraad, advies van de Raad van State, stemming in het Parlement en
-          publicatie in het <strong>Belgisch Staatsblad</strong>. Eind november 2026 is geen van die stappen
-          publiek aangekondigd.
+          publicatie in het <strong>Belgisch Staatsblad</strong>. Begin december 2026 is geen van die stappen
+          gezet: er is geen wetsontwerp ingediend in de Kamer.
         </li>
       </ol>
       <p>
+        Half november 2026 zou de minister van Werk zelf hebben verklaard dat een inwerkingtreding op 1 januari
+        2027 gezien de resterende stappen niet realistisch is, volgens Partena Professional en de Fédération
+        HoReCa Wallonie. <strong>Een nieuwe datum is nog niet bekendgemaakt.</strong>
+      </p>
+      <p>
         De politieke context helpt niet. Begin november 2026 bood de premier het ontslag van zijn regering aan
         omdat er geen begrotingsakkoord was. De koning weigerde het, vroeg om de onderhandelingen te hervatten en
-        gaf daarna extra tijd. De regering blijft aan, maar zolang de begroting niet rond is, is de goedkeuring
-        van de tekst tegen 1 januari 2027 verre van zeker.
+        gaf daarna extra tijd. Op 23 november eindigde een nieuwe kern opnieuw zonder akkoord; de regering heeft
+        tot 1 januari 2027 om de begroting rond te krijgen. Zolang dat dossier vastzit, raakt de tekst over
+        tijdsregistratie niet vooruit.
       </p>
       <p>
         Zolang die stappen niet zijn gezet, kunnen de details — de exacte uitzonderingen, de controlemodaliteiten,
@@ -173,7 +179,7 @@ export default function Body() {
 
       <h2>Hoe u zich nu al voorbereidt</h2>
       <p>
-        Ook zonder definitieve tekst is de richting duidelijk en is de deadline kort. Wat vandaag kan gebeuren,
+        Ook zonder definitieve tekst of vaste datum is de richting duidelijk: het principe volgt uit het Europees recht en verdwijnt niet. Wat vandaag kan gebeuren,
         zonder risico dat u het later moet overdoen:
       </p>
       <ul>
@@ -181,8 +187,8 @@ export default function Body() {
         <li>ervoor zorgen dat de registraties onvervalsbaar zijn en getraceerd worden (auditlog);</li>
         <li>een bewaring van de gegevens van minstens vijf jaar voorzien;</li>
         <li>
-          het systeem nu al testen bij één team: blijft de datum behouden, dan loopt de overgangsperiode tot
-          31 maart 2027; schuift ze op, dan hebt u een voorsprong.
+          het systeem nu al testen bij één team: het waarschijnlijke uitstel geeft u de tijd om dat rustig te
+          doen, en u bent klaar welke datum er ook komt.
         </li>
       </ul>
       <Callout>
@@ -246,10 +252,17 @@ export default function Body() {
             « Belgian king grants PM De Wever more time to agree new budget » (16/11/2026)
           </a>
         </li>
+        <li>
+          Partena Professional —{' '}
+          <a href="https://www.partena-professional.be/fr/node/22765" rel="nofollow noopener" target="_blank">
+            « L&apos;enregistrement obligatoire du temps de travail à compter du 1er janvier 2027 pourrait ne pas
+            être réalisable » (27/11/2026, FR)
+          </a>
+        </li>
       </ul>
 
       <p className="blog-prose__note">
-        Laatste controle: 30 november 2026. Dit artikel wordt bijgewerkt bij elke stap van de tekst (stemming in
+        Laatste controle: 9 december 2026. Dit artikel wordt bijgewerkt bij elke stap van de tekst (stemming in
         het Parlement, publicatie in het Belgisch Staatsblad).
       </p>
     </>

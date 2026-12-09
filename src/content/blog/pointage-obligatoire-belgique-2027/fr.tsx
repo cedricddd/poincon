@@ -5,9 +5,9 @@ import { Callout, KeyTakeaway } from '../_components'
 export const meta: BlogMeta = {
   title: 'Pointeuse obligatoire en 2027 : ce que dit la loi belge',
   description:
-    "Toutes les entreprises devront-elles pointer au 1ᵉʳ janvier 2027 ? Qui est concerné, exceptions, amendes : le point (nov. 2026) et comment s'y préparer.",
+    "Toutes les entreprises devront-elles pointer au 1ᵉʳ janvier 2027 ? Qui est concerné, exceptions, amendes : le point (déc. 2026) et comment s'y préparer.",
   publishedAt: '2026-09-07',
-  updatedAt: '2026-11-30',
+  updatedAt: '2026-12-09',
   keywords: [
     'pointage obligatoire belgique',
     'pointeuse obligatoire 2027',
@@ -22,7 +22,7 @@ export const meta: BlogMeta = {
     },
     {
       q: 'À partir de quand l’obligation s’appliquera-t-elle exactement ?',
-      a: "Le gouvernement fédéral vise le 1ᵉʳ janvier 2027. Les employeurs qui n'ont pas encore de système à cette date disposeraient d'une période transitoire jusqu'au 31 mars 2027 pour se mettre en conformité. Le texte n'étant pas encore voté, cette date peut encore glisser.",
+      a: "L'avant-projet visait le 1ᵉʳ janvier 2027, avec une période transitoire jusqu'au 31 mars 2027. Début décembre 2026, le texte n'est toujours pas approuvé en Conseil des ministres et le ministre de l'Emploi aurait lui-même jugé cette date irréaliste. Un report est probable, mais aucune nouvelle date n'est annoncée.",
     },
     {
       q: 'Faut-il acheter une pointeuse physique ?',
@@ -49,16 +49,16 @@ export default function Body() {
       <KeyTakeaway>
         <ul>
           <li>
-            L&apos;obligation d&apos;enregistrer le temps de travail est <strong>prévue pour le 1ᵉʳ janvier 2027</strong>,
-            avec une période transitoire jusqu&apos;au 31 mars 2027.
+            L&apos;avant-projet prévoyait l&apos;obligation d&apos;enregistrer le temps de travail au{' '}
+            <strong>1ᵉʳ janvier 2027</strong>, avec une période transitoire jusqu&apos;au 31 mars 2027.
           </li>
           <li>
-            À ce jour (novembre 2026), <strong>la loi belge n&apos;est ni votée ni publiée</strong> : le texte est
+            À ce jour (décembre 2026), <strong>la loi belge n&apos;est ni votée ni publiée</strong> : le texte est
             encore à l&apos;état d&apos;avant-projet.
           </li>
           <li>
-            La crise budgétaire fédérale de novembre 2026 rend <strong>le calendrier incertain</strong> : la date du
-            1ᵉʳ janvier 2027 n&apos;est pas garantie.
+            Le 1ᵉʳ janvier 2027 est désormais <strong>très peu probable</strong> : un report se dessine, mais
+            aucune nouvelle date n&apos;est fixée.
           </li>
           <li>
             Elle transpose l&apos;arrêt de la Cour de justice de l&apos;UE de 2019 — le principe s&apos;impose donc
@@ -76,7 +76,7 @@ export default function Body() {
         En droit belge, non : la loi qui rendra l&apos;enregistrement du temps de travail obligatoire n&apos;a pas
         encore été adoptée. En droit européen, en revanche, l&apos;obligation existe depuis 2019. La Belgique est
         simplement en retard pour la traduire dans sa propre législation, et c&apos;est cette transposition qui est
-        annoncée pour 2027.
+        annoncée pour 2027, sans date ferme à ce stade.
       </p>
 
       <h2>Ce que prévoit la mesure</h2>
@@ -105,7 +105,7 @@ export default function Body() {
         la Belgique ne l&apos;a pas encore fait.
       </p>
 
-      <h2>Où en est la loi ? (novembre 2026)</h2>
+      <h2>Où en est la loi ? (décembre 2026)</h2>
       <p>Le processus est engagé mais loin d&apos;être terminé :</p>
       <ol>
         <li>
@@ -113,8 +113,8 @@ export default function Body() {
           obligation généralisée d&apos;enregistrement du temps de travail à partir de 2027.
         </li>
         <li>
-          Un <strong>avant-projet de loi</strong> est soumis pour avis au Conseil national du travail (avis
-          n° 2462). Les partenaires sociaux y ont rendu un avis divisé à l&apos;automne 2026.
+          Un <strong>avant-projet de loi</strong> est soumis pour avis au Conseil national du travail. Les
+          partenaires sociaux y ont rendu un avis divisé le 30 septembre 2026.
         </li>
         <li>
           Le <strong>5 février 2026</strong>, une proposition de résolution est déposée à la Chambre des
@@ -122,16 +122,21 @@ export default function Body() {
         </li>
         <li>
           Restent à venir : passage en Conseil des ministres, avis du Conseil d&apos;État, vote au Parlement, puis
-          publication au <strong>Moniteur belge</strong>. Fin novembre 2026, aucune de ces étapes n&apos;a été
-          annoncée publiquement.
+          publication au <strong>Moniteur belge</strong>. Début décembre 2026, aucune de ces étapes n&apos;a été
+          franchie : aucun projet de loi n&apos;est déposé à la Chambre.
         </li>
       </ol>
       <p>
+        Mi-novembre 2026, le ministre de l&apos;Emploi aurait lui-même estimé qu&apos;une entrée en vigueur au
+        1ᵉʳ janvier 2027 n&apos;était pas réaliste vu les étapes restantes, selon Partena Professional et la
+        Fédération HoReCa Wallonie. <strong>Aucune nouvelle date n&apos;a été annoncée</strong> à ce jour.
+      </p>
+      <p>
         Le contexte politique n&apos;aide pas. Début novembre 2026, faute d&apos;accord sur le budget, le Premier
         ministre a présenté la démission de son gouvernement. Le roi l&apos;a refusée et a demandé la reprise des
-        négociations, en accordant ensuite un délai supplémentaire. Le gouvernement reste en fonction, mais tant
-        que le budget n&apos;est pas bouclé, l&apos;adoption du texte au 1ᵉʳ janvier 2027 est loin d&apos;être
-        acquise.
+        négociations. Le 23 novembre, une nouvelle réunion du kern s&apos;est terminée sans accord ; le
+        gouvernement s&apos;est donné jusqu&apos;au 1ᵉʳ janvier 2027 pour boucler le budget. Tant que ce dossier
+        bloque, le texte sur le pointage n&apos;avance pas.
       </p>
       <p>
         Tant que ces étapes ne sont pas franchies, les détails — exceptions exactes, modalités de contrôle,
@@ -172,7 +177,7 @@ export default function Body() {
 
       <h2>Comment se préparer dès maintenant</h2>
       <p>
-        Même sans texte définitif, la direction est claire et l&apos;échéance est courte. Ce qui peut être fait
+        Même sans texte définitif ni date ferme, la direction est claire : le principe découle du droit européen et ne sera pas abandonné. Ce qui peut être fait
         aujourd&apos;hui, sans risque de « refaire » plus tard :
       </p>
       <ul>
@@ -180,8 +185,8 @@ export default function Body() {
         <li>s&apos;assurer que les enregistrements sont infalsifiables et tracés (journal d&apos;audit) ;</li>
         <li>prévoir une conservation des données d&apos;au moins cinq ans ;</li>
         <li>
-          tester le dispositif sur une équipe dès maintenant : si la date est maintenue, la période transitoire
-          court jusqu&apos;au 31 mars 2027, et si elle glisse, vous aurez de l&apos;avance.
+          tester le dispositif sur une équipe dès maintenant : le report probable vous laisse le temps de le
+          faire sans précipitation, et vous serez prêt quelle que soit la date retenue.
         </li>
       </ul>
       <Callout>
@@ -256,10 +261,17 @@ export default function Body() {
             « Belgian king grants PM De Wever more time to agree new budget » (16/11/2026)
           </a>
         </li>
+        <li>
+          Partena Professional —{' '}
+          <a href="https://www.partena-professional.be/fr/node/22765" rel="nofollow noopener" target="_blank">
+            « L&apos;enregistrement obligatoire du temps de travail à compter du 1er janvier 2027 pourrait ne pas
+            être réalisable » (27/11/2026)
+          </a>
+        </li>
       </ul>
 
       <p className="blog-prose__note">
-        Dernière vérification : 30 novembre 2026. Cet article sera mis à jour à chaque avancée du texte (vote au
+        Dernière vérification : 9 décembre 2026. Cet article sera mis à jour à chaque avancée du texte (vote au
         Parlement, publication au Moniteur belge).
       </p>
     </>
