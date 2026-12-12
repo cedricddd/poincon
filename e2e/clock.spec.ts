@@ -53,6 +53,31 @@ test.describe.serial('Clock Punch (Online)', () => {
     await expect(page.getByRole('button', { name: /ARRIVÉE/i })).toBeVisible()
   })
 
+  test('the screen loads in one API call and restores an open session after reload', async ({ page }) => {
+    await page.getByRole('button', { name: /ARRIVÉE/i }).click()
+    await expect(page.getByRole('button', { name: /DÉPART/i })).toBeVisible()
+
+    const apiGets: string[] = []
+    page.on('request', req => {
+      const url = new URL(req.url())
+      if (req.method() === 'GET' && url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/auth/')) {
+        apiGets.push(url.pathname)
+      }
+    })
+    const state = page.waitForResponse(res => res.url().includes('/api/clock/state'))
+    await page.reload()
+    expect((await state).status()).toBe(200)
+    await expect(page.getByRole('button', { name: /DÉPART/i })).toBeVisible()
+    await expect(page.getByText('En cours').first()).toBeVisible()
+    await page.waitForLoadState('networkidle')
+
+    for (const legacy of ['/api/clock/record', '/api/clock/weekly', '/api/app/break', '/api/user/sites', '/api/user/work-modes', '/api/user/leave-today']) {
+      expect(apiGets).not.toContain(legacy)
+    }
+    // Dev runs React StrictMode, which mounts effects twice: one call in prod, at most two here.
+    expect(apiGets.filter(p => p === '/api/clock/state').length).toBeLessThanOrEqual(2)
+  })
+
   test('audit log created after clock in', async ({ page }) => {
     const count = () => db<number>(`return prisma.auditLog.count({ where: { userId: ARGS.userId, action: 'clock_in' } })`, { userId: emp.userId })
     const before = count()

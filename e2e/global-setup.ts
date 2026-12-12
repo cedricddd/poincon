@@ -10,7 +10,7 @@ const WARM_UP = [
   '/fr/login', '/fr/app/clock', '/fr/2fa/challenge', '/fr/2fa/setup',
   '/fr/admin/dashboard/settings', '/fr/admin/dashboard/schedules',
   '/fr/kiosk/warmup', '/fr/qr/warmup', '/fr/qr/t/warmup',
-  '/api/clock/record', '/api/clock/weekly', '/api/app/break',
+  '/api/clock/state', '/api/clock/record', '/api/clock/weekly', '/api/app/break',
   '/api/user/balance', '/api/user/sites', '/api/user/work-modes', '/api/user/leave-today',
   '/api/qr/warmup/clock', '/api/qr/t/warmup/clock', '/api/kiosk/warmup/qr', '/api/kiosk/warmup/info',
   '/api/admin/users', '/api/admin/schedule', '/api/admin/work-schedules',

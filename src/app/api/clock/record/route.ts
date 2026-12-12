@@ -7,6 +7,7 @@ import { isUserActive } from '@/lib/user-status'
 import { resolveWorkMode, checkArrivalAllowed, checkDepartureAllowed, isCompanyOnSiteOnly, checkCompanyOnSite } from '@/lib/work-modes'
 import { NextRequest, NextResponse } from 'next/server'
 import { clientIp } from '@/lib/client-ip'
+import { loadTodayRecords } from '@/lib/clock-state'
 
 // SECURITY: Validate timestamp is within reasonable range
 function validateTimestamp(timestamp: any): Date | null {
@@ -254,27 +255,14 @@ export async function PATCH(req: NextRequest) {
   }
 }
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const session = await auth()
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { start: today, end: tomorrow } = brusselsDayRange()
-
-    const records = await prisma.clockRecord.findMany({
-      where: {
-        userId: session.user.id,
-        date: {
-          gte: today,
-          lt: tomorrow,
-        },
-      },
-      orderBy: { createdAt: 'asc' },
-    })
-
-    return NextResponse.json(records, { status: 200 })
+    return NextResponse.json(await loadTodayRecords(session.user.id), { status: 200 })
   } catch (error) {
     console.error('Clock GET error:', error)
     return NextResponse.json({ error: 'Failed to fetch clock records' }, { status: 500 })
