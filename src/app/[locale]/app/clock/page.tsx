@@ -46,6 +46,22 @@ const MODES = [
   { value: 'Déplacement', key: 'modeTravel' },
 ] as const
 
+type ClockState = {
+  sites: Site[]
+  defaultSiteId: string | null
+  workModes: WorkModeOption[]
+  onSiteOnly: boolean
+  leave: { leaveType: string; endDate: string } | null
+  records: ClockRecord[]
+  mealBreak: {
+    enabled: boolean
+    clockRecordId: string | null
+    activeBreak: { id: string; startedAt: string } | null
+    totalBreakMinutes: number
+  }
+  weekly: WeeklyRecord[]
+}
+
 type WorkModeOption = { id: string; code: string; label: string; isDefault: boolean; requireOnSiteArrival?: boolean; requireOnSiteDeparture?: boolean; arrivalLimit?: string | null }
 
 export default function ClockPage() {
@@ -95,56 +111,40 @@ export default function ClockPage() {
   const [totalBreakSeconds, setTotalBreakSeconds] = useState(0)
   const [breakLoading, setBreakLoading] = useState(false)
 
-  // Load sites — pre-select from QR param if present
+  // Load the whole screen state in one round trip (sites, work codes, leave, today's records,
+  // meal break, week) — six separate calls used to slow the first paint on mobile.
   useEffect(() => {
-    const qrSiteId = typeof window !== 'undefined'
-      ? new URLSearchParams(window.location.search).get('siteId')
-      : null
+    const qrSiteId = new URLSearchParams(window.location.search).get('siteId')
 
-    fetch('/api/user/sites')
-      .then(r => r.json())
-      .then(({ sites, defaultSiteId }: { sites: Site[]; defaultSiteId: string | null }) => {
-        setSites(sites)
-        if (qrSiteId && sites.some((s: Site) => s.id === qrSiteId)) {
+    const load = async () => {
+      try {
+        const res = await fetch('/api/clock/state')
+        if (!res.ok) return
+        const state: ClockState = await res.json()
+
+        // Sites — pre-select from QR param if present
+        setSites(state.sites)
+        if (qrSiteId && state.sites.some(s => s.id === qrSiteId)) {
           setSelectedSiteId(qrSiteId)
           setIsViaQr(true)
         } else {
-          setSelectedSiteId(defaultSiteId ?? '')
+          setSelectedSiteId(state.defaultSiteId ?? '')
         }
-      })
-      .catch(() => {})
-  }, [])
 
-  // Load company work codes; when present they replace the legacy modes
-  useEffect(() => {
-    fetch('/api/user/work-modes')
-      .then(r => (r.ok ? r.json() : { modes: [] }))
-      .then(({ modes, onSiteOnly }: { modes: WorkModeOption[]; onSiteOnly?: boolean }) => {
-        setCompanyOnSiteOnly(!!onSiteOnly)
-        if (!modes?.length) return
-        const initial = modes.find(m => m.isDefault) ?? modes[0]
-        setWorkModes(modes)
-        setWorkModeId(initial.id)
-        setLocation(initial.label)
-      })
-      .catch(() => {})
-  }, [])
+        // Company work codes; when present they replace the legacy modes
+        setCompanyOnSiteOnly(state.onSiteOnly)
+        if (state.workModes.length) {
+          const initial = state.workModes.find(m => m.isDefault) ?? state.workModes[0]
+          setWorkModes(state.workModes)
+          setWorkModeId(initial.id)
+          setLocation(initial.label)
+        }
 
-  // Load approved leave covering today
-  useEffect(() => {
-    fetch('/api/user/leave-today')
-      .then(r => (r.ok ? r.json() : { leave: null }))
-      .then(({ leave }) => setLeaveToday(leave ?? null))
-      .catch(() => {})
-  }, [])
+        // Approved leave covering today
+        setLeaveToday(state.leave)
 
-  // Load clock records for today
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await fetch('/api/clock/record')
-        if (!res.ok) return
-        const records: ClockRecord[] = await res.json()
+        // Today's clock records
+        const records = state.records
         setSessions(records)
 
         let totalHours = 0
@@ -181,36 +181,24 @@ export default function ClockPage() {
         setArrivalTime(lastArrival)
         setDepartureTime(lastDeparture)
         if (currentlyClocked && lastArrivalDate) setClockedInAt(lastArrivalDate)
+
+        // Meal break
+        const { mealBreak } = state
+        setMealBreakEnabled(mealBreak.enabled)
+        setTotalBreakSeconds(mealBreak.totalBreakMinutes * 60)
+        if (mealBreak.activeBreak) {
+          setIsOnBreak(true)
+          setActiveBreakId(mealBreak.activeBreak.id)
+          setBreakStartedAt(new Date(mealBreak.activeBreak.startedAt))
+        }
+
+        // Hours of the week
+        setWeeklyRecords(state.weekly)
       } catch (e) {
-        console.error('Failed to load records:', e)
+        console.error('Failed to load clock state:', e)
       }
     }
     load()
-  }, [])
-
-  // Load meal break status
-  useEffect(() => {
-    fetch('/api/app/break')
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (!data) return
-        setMealBreakEnabled(data.enabled)
-        setTotalBreakSeconds((data.totalBreakMinutes ?? 0) * 60)
-        if (data.activeBreak) {
-          setIsOnBreak(true)
-          setActiveBreakId(data.activeBreak.id)
-          setBreakStartedAt(new Date(data.activeBreak.startedAt))
-        }
-      })
-      .catch(() => {})
-  }, [])
-
-  // Load weekly records from DB
-  useEffect(() => {
-    fetch('/api/clock/weekly')
-      .then(r => r.ok ? r.json() : null)
-      .then(data => { if (data) setWeeklyRecords(data) })
-      .catch(() => {})
   }, [])
 
   // Live clock

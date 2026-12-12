@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
+import { loadSites } from "@/lib/clock-state"
 
 export async function GET() {
   const session = await auth()
@@ -13,13 +14,7 @@ export async function GET() {
     select: { defaultSiteId: true, companyId: true },
   })
 
-  const sites = user?.companyId
-    ? await prisma.site.findMany({
-        where: { active: true, companyId: user.companyId },
-        orderBy: { name: "asc" },
-        select: { id: true, name: true },
-      })
-    : []
+  const sites = await loadSites(user?.companyId)
 
   return NextResponse.json({ sites, defaultSiteId: user?.defaultSiteId ?? null })
 }
