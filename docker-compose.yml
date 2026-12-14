@@ -25,6 +25,7 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
+        NEXT_PUBLIC_POSTHOG_KEY: ${NEXT_PUBLIC_POSTHOG_KEY:-}
     container_name: pointon-app
     depends_on:
       db:
