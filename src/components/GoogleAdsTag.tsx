@@ -2,10 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import Script from 'next/script'
+import { hasConsent, onConsentChange } from '@/lib/consent'
 
-// v2: consent now explicitly covers Google Ads measurement — earlier answers were
-// given on an "essential cookies only" notice and must be asked again.
-const STORAGE_KEY = 'pp_cookie_consent_v2'
 const GOOGLE_ADS_ID = 'AW-18339467634'
 const SIGNUP_CONVERSION_LABEL = `${GOOGLE_ADS_ID}/pAMJCMWjwdccEPKi-KhE`
 const GCLID_COOKIE_MAX_AGE = 90 * 24 * 60 * 60 // Google's own _gcl_aw lifetime
@@ -71,13 +69,12 @@ export function GoogleAdsTag({ nonce }: { nonce?: string }) {
   useEffect(() => {
     captureLandingClick()
     const check = () => {
-      const accepted = localStorage.getItem(STORAGE_KEY) === 'accepted'
+      const accepted = hasConsent()
       if (accepted) persistLandingClick()
       setConsented(accepted)
     }
     check()
-    window.addEventListener('pp-cookie-consent-changed', check)
-    return () => window.removeEventListener('pp-cookie-consent-changed', check)
+    return onConsentChange(check)
   }, [])
 
   if (!consented) return null

@@ -2207,6 +2207,7 @@
   "cookieBanner": {
     "essential": "Pointon gebruikt cookies die essentieel zijn voor de werking van de dienst.",
     "ads": "Als u akkoord gaat, meet Pointon via Google Ads ook of een bezoek via zijn advertenties tot een registratie leidt (geen gepersonaliseerde advertenties).",
+    "audience": "Het meet ook, met PostHog (servers in de EU), hoe zijn website en app worden gebruikt, om ze te verbeteren.",
     "privacy": "Privacybeleid",
     "refuse": "Weigeren",
     "accept": "Accepteren"
