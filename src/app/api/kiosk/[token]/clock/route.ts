@@ -7,6 +7,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { findUsersByPin, PIN_REGEX } from '@/lib/kiosk-pin'
 import { resolveWorkMode, checkArrivalAllowed } from '@/lib/work-modes'
 import { clientIp } from '@/lib/client-ip'
+import { trackFirstClockIn } from '@/lib/analytics'
 
 export async function POST(
   req: NextRequest,
@@ -92,6 +93,7 @@ export async function POST(
         where: { id: kioskToken.companyId },
         data: { lastActivityAt: now },
       })
+      trackFirstClockIn(kioskToken.companyId, record.id, 'kiosk')
 
       await logAudit({
         userId: matchedUser.id,

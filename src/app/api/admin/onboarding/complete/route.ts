@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireAdminWithCompany } from '@/lib/admin-security'
 import { prisma } from '@/lib/prisma'
+import { trackForCompany } from '@/lib/analytics'
 
 export async function POST() {
   const auth = await requireAdminWithCompany()
@@ -10,6 +11,7 @@ export async function POST() {
     where: { id: auth.admin.companyId },
     data: { onboardingCompleted: true },
   })
+  trackForCompany(auth.admin.companyId, 'onboarding_completed')
 
   return NextResponse.json({ ok: true })
 }

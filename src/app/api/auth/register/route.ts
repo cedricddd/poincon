@@ -9,6 +9,7 @@ import { normalizeEmail } from '@/lib/email'
 import { logAudit, requestMeta } from '@/lib/audit'
 import { clientIp } from '@/lib/client-ip'
 import { sanitizeAttribution } from '@/lib/attribution'
+import { track } from '@/lib/analytics'
 
 export async function POST(req: NextRequest) {
   try {
@@ -117,6 +118,13 @@ export async function POST(req: NextRequest) {
       changes: { companyName, email },
       ...requestMeta(req),
     })
+
+    track(
+      user.id,
+      'account_signed_up',
+      { companyId: company.id, plan: 'FREE', locale, ...attribution },
+      { companyId: company.id, plan: 'FREE' },
+    )
 
     // Fire-and-forget — don't block the response on email delivery
     Promise.all([

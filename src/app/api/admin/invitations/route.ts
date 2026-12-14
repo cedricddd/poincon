@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { sendInvitationEmail } from '@/lib/mail'
 import { logAudit, requestMeta } from '@/lib/audit'
 import { getCompanyPlan, getActiveMemberCount, PLAN_LIMITS } from '@/lib/plan'
+import { trackForCompany } from '@/lib/analytics'
 
 export async function GET() {
   const auth = await requireAdminWithCompany()
@@ -81,6 +82,7 @@ export async function POST(req: NextRequest) {
     ...requestMeta(req),
   })
 
+  trackForCompany(auth.admin.companyId, 'employee_invited', { role: invitation.role })
   return NextResponse.json({ ok: true, id: invitation.id })
 }
 
