@@ -34,6 +34,10 @@ export function buildCSP(nonce: string, isDev = process.env.NODE_ENV !== 'produc
       'https://*.google.com',
       'https://ad.doubleclick.net',
     ].join(' '),
+    // PostHog session replay compresses recordings in a blob: worker. Its
+    // scripts and events go through the same-origin /relay-ph relay (proxy), so
+    // script-src and connect-src need no PostHog host.
+    "worker-src 'self' blob:",
     'frame-src https://www.googletagmanager.com',
     "frame-ancestors 'self'",
   ].join('; ')
