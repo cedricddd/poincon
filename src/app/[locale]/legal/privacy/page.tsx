@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           Politique de confidentialité
         </h1>
         <p className="text-[var(--pp-muted)] text-sm">
-          Dernière mise à jour : 8 juin 2026 · Conforme au Règlement (UE) 2016/679 (RGPD)
+          Dernière mise à jour : 15 décembre 2026 · Conforme au Règlement (UE) 2016/679 (RGPD)
         </p>
       </div>
 
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
               },
               {
                 title: 'Données de navigation',
-                items: ['Adresse IP (logs serveur)', 'Type de navigateur (User-Agent)', "Actions dans l'application (audit trail)", "Origine de l'inscription : annonce, moteur de recherche ou site référent, paramètres utm_* et page d'arrivée (lus dans l'adresse de la page, sans cookie ni identifiant publicitaire)"],
+                items: ['Adresse IP (logs serveur)', 'Type de navigateur (User-Agent)', "Actions dans l'application (audit trail)", "Origine de l'inscription : annonce, moteur de recherche ou site référent, paramètres utm_* et page d'arrivée (lus dans l'adresse de la page, sans cookie ni identifiant publicitaire)", "Utilisation du site et de l'application (pages vues, clics, enregistrement de session au contenu masqué) — uniquement après acceptation du bandeau cookies, jamais pour les comptes employés ni la borne de pointage"],
               },
               {
                 title: 'Données de facturation',
@@ -124,6 +124,8 @@ export default function PrivacyPage() {
                   ['Surveillance des erreurs techniques (Sentry)', 'Intérêt légitime'],
                   ['Amélioration du service', 'Intérêt légitime'],
                   ["Mesure de l'origine des inscriptions", 'Intérêt légitime'],
+                  ["Mesure d'audience du site et de l'application (PostHog)", 'Consentement (bandeau cookies)'],
+                  ["Étapes clés des comptes clients : inscription, premier pointage, abonnement (PostHog, sans données des employés)", 'Intérêt légitime'],
                 ].map(([fin, base]) => (
                   <tr key={fin} className="border-b border-[var(--pp-line)]">
                     <td className="p-3 border border-[var(--pp-line)]">{fin}</td>
@@ -201,6 +203,7 @@ export default function PrivacyPage() {
               { nom: 'pCloud AG', role: "Copie de sauvegarde hors site — chiffrée sur le serveur de Pointon avant envoi, illisible pour pCloud. Société suisse, stockage au Luxembourg", pays: 'Luxembourg (UE)' },
               { nom: 'Stripe', role: 'Traitement des paiements', pays: 'UE / USA (SCCs)' },
               { nom: 'Google Ireland Ltd (Google Ads)', role: "Mesure des inscriptions issues des annonces Pointon — uniquement après acceptation du bandeau cookies (cookies _gcl_*, 90 jours). Aucune publicité personnalisée", pays: 'Irlande (UE) / USA (DPF)' },
+              { nom: 'PostHog Inc.', role: "Mesure d'audience — pages vues et parcours uniquement après acceptation du bandeau cookies (cookie ph_*_posthog, 1 an), enregistrements de session au texte et aux champs masqués limités au site public, à l'inscription et à la mise en route. Étapes clés des comptes clients envoyées par le serveur, sans e-mail ni nom. Jamais de données des employés", pays: 'Allemagne (UE) / USA (SCCs)' },
               { nom: 'Sentry (Sentry GmbH)', role: "Surveillance des erreurs et exceptions techniques — les données d'erreur sont anonymisées (cookies et tokens supprimés avant envoi)", pays: 'Allemagne (UE)' },
             ].map(s => (
               <div key={s.nom} className="flex gap-4 border border-[var(--pp-line)] rounded-lg p-4">
