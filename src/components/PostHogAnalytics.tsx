@@ -16,8 +16,8 @@ interface Viewer {
   role: string
 }
 
-// Loaded only once the visitor has accepted the banner, so a visitor who
-// refuses never downloads the SDK, let alone gets a cookie.
+// Started only once the visitor has accepted the banner: a visitor who refuses
+// gets no PostHog cookie, no storage and no request (checked in the browser).
 let client: PostHog | null = null
 let loading: Promise<PostHog> | null = null
 
