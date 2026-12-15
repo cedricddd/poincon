@@ -1,9 +1,10 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
 import { auth } from '@/auth'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
 import { apiBlockedForUnverifiedAdmin } from '@/lib/two-factor-gate'
 import { buildCSP } from '@/lib/csp'
+import { isPostHogRelayPath, postHogRequestHeaders, postHogTarget } from '@/lib/posthog-relay'
 
 const TWO_FA_UI_PATHS = ['/2fa/setup', '/2fa/challenge']
 const PROTECTED_PATHS = ['/app', '/admin', '/super-admin']
@@ -11,7 +12,7 @@ const LOCALES = routing.locales as readonly string[]
 
 const handleI18nRouting = createMiddleware(routing)
 
-export default auth((req) => {
+const authProxy = auth((req) => {
   const { pathname } = req.nextUrl
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
   const csp = buildCSP(nonce)
@@ -104,11 +105,25 @@ export default auth((req) => {
   return withHeaders()
 })
 
+// PostHog relay first: it needs neither the session nor i18n, and must leave
+// with the visitor's cookies stripped (see src/lib/posthog-relay.ts).
+export default function proxy(req: NextRequest, ctx: Parameters<typeof authProxy>[1]) {
+  if (isPostHogRelayPath(req.nextUrl.pathname)) {
+    const target = postHogTarget(req.nextUrl)
+    return NextResponse.rewrite(target, {
+      request: { headers: postHogRequestHeaders(req.headers, target.host) },
+    })
+  }
+  return authProxy(req, ctx)
+}
+
 export const config = {
   matcher: [
     // Skip all static files (any path with a dot) and _next internals
     '/((?!api|_next|_vercel|.*\\..*).*)',
     // API routes, for the admin 2FA check only (NextAuth's own /api/auth/* stays out)
     '/api/((?!auth/).*)',
+    // PostHog relay (its SDK files have a dot, so the first entry misses them)
+    '/relay-ph/:path*',
   ],
 }

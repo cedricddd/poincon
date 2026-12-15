@@ -7,6 +7,7 @@ import { isUserActive } from '@/lib/user-status'
 import { resolveWorkMode, checkArrivalAllowed, checkDepartureAllowed, isCompanyOnSiteOnly, checkCompanyOnSite } from '@/lib/work-modes'
 import { NextRequest, NextResponse } from 'next/server'
 import { clientIp } from '@/lib/client-ip'
+import { trackFirstClockIn } from '@/lib/analytics'
 
 // SECURITY: Validate timestamp is within reasonable range
 function validateTimestamp(timestamp: any): Date | null {
@@ -121,6 +122,7 @@ export async function POST(req: NextRequest) {
       dispatchWebhookSafe(user.companyId, 'clockrecord.created', {
         clockRecordId: record.id, userId: record.userId, arrivalTime: record.arrivalTime, location: record.location,
       })
+      trackFirstClockIn(user.companyId, record.id, 'app')
     }
 
     await logAudit({

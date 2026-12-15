@@ -6,6 +6,7 @@ import { findUsersByPin, PIN_REGEX } from '@/lib/kiosk-pin'
 import type { QrAccess } from '@/lib/qr-access'
 import { resolveWorkMode, checkArrivalAllowed } from '@/lib/work-modes'
 import { NextResponse } from 'next/server'
+import { trackFirstClockIn } from '@/lib/analytics'
 
 // Clocking from a scanned QR code, shared by the printed site QR (/api/qr/[token]/clock) and the
 // dynamic QR shown on a kiosk terminal (/api/qr/t/[id]/clock). The caller has already checked the
@@ -106,6 +107,7 @@ export async function handleQrClock(input: QrClockInput): Promise<NextResponse> 
       },
     })
     await prisma.company.update({ where: { id: company.id }, data: { lastActivityAt: now } })
+    trackFirstClockIn(company.id, record.id, 'qr')
     await logAudit({
       userId: matchedUser.id,
       action: 'kiosk_clock_in',

@@ -3,10 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-
-// v2: consent now explicitly covers Google Ads measurement — earlier answers were
-// given on an "essential cookies only" notice and must be asked again.
-const STORAGE_KEY = 'pp_cookie_consent_v2'
+import { readConsent, saveConsent, type ConsentChoice } from '@/lib/consent'
 
 const MOBILE_QUERY = '(max-width: 639px)'
 
@@ -27,8 +24,7 @@ export function CookieBanner() {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (!stored) setVisible(true)
+    if (!readConsent()) setVisible(true)
   }, [])
 
   useEffect(() => {
@@ -39,9 +35,8 @@ export function CookieBanner() {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  function handleChoice(value: 'accepted' | 'refused') {
-    localStorage.setItem(STORAGE_KEY, value)
-    window.dispatchEvent(new Event('pp-cookie-consent-changed'))
+  function handleChoice(value: ConsentChoice) {
+    saveConsent(value)
     setVisible(false)
   }
 
@@ -72,7 +67,7 @@ export function CookieBanner() {
       }}
     >
       <p style={{ fontSize: isMobile ? '0.875rem' : '0.8125rem', color: 'var(--pp-muted)', lineHeight: '1.5', flex: 1 }}>
-        {t('essential')} {t('ads')}{' '}
+        {t('essential')} {t('ads')} {t('audience')}{' '}
         <Link
           href="/legal/privacy"
           style={{ color: 'var(--pp-ink)', textDecoration: 'underline', textUnderlineOffset: '2px', whiteSpace: 'nowrap' }}

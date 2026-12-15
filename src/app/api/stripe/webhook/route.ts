@@ -6,6 +6,7 @@ import { syncSeatQuantitySafe } from '@/lib/billing'
 import { ADDON_FLAGS } from '@/lib/plan'
 import { brusselsDateKey } from '@/lib/clock'
 import { NextRequest, NextResponse } from 'next/server'
+import { trackForCompany } from '@/lib/analytics'
 
 // Parse Pointon's free-text company address into Odoo's structured fields.
 // Expected format: "Rue de la Régence 45, 4000 Liège" (street, ZIP city).
@@ -118,6 +119,7 @@ export async function POST(req: NextRequest) {
           planId: planRecord?.id ?? undefined,
         },
       })
+      trackForCompany(companyId, 'subscription_started', { billingCycle })
       break
     }
 
@@ -144,6 +146,13 @@ export async function POST(req: NextRequest) {
           ...(planRecord ? { planId: planRecord.id } : {}),
         },
       })
+
+      if (planRecord && planRecord.id !== company.planId) {
+        trackForCompany(company.id, 'subscription_changed', { billingCycle })
+      }
+      if (sub.cancel_at_period_end && !company.stripeCancelAtPeriodEnd) {
+        trackForCompany(company.id, 'subscription_canceled', { billingCycle })
+      }
 
       // Plan (et donc le price du siège) peut avoir changé — resync immédiat plutôt
       // que d'attendre le cron nocturne (sinon jusqu'à 24h de mauvais price sur l'item siège).
@@ -184,6 +193,8 @@ export async function POST(req: NextRequest) {
           planExpiresAt: null,
         },
       })
+
+      trackForCompany(company.id, 'subscription_ended')
 
       // Résiliation complète → tous les add-ons de la company repassent inactifs.
       await prisma.companyFeatureFlag.updateMany({

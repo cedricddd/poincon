@@ -10,6 +10,7 @@ import { Providers } from '../providers'
 import { auth } from '@/auth'
 import { CookieBanner } from '@/components/CookieBanner'
 import { GoogleAdsTag } from '@/components/GoogleAdsTag'
+import { PostHogAnalytics } from '@/components/PostHogAnalytics'
 import { AttributionCapture } from '@/components/AttributionCapture'
 import { ServiceWorkerRegistration } from '@/components/ServiceWorkerRegistration'
 import '../globals.css'
@@ -211,6 +212,7 @@ export default async function LocaleLayout({
           </Providers>
           <CookieBanner />
           <GoogleAdsTag nonce={nonce} />
+          <PostHogAnalytics viewerId={session?.user?.id} viewerRole={session?.user?.role} />
           <AttributionCapture />
           <ServiceWorkerRegistration />
         </NextIntlClientProvider>
