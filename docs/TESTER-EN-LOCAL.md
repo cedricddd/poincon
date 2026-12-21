@@ -7,22 +7,20 @@ Compte environ 15 minutes, dont une bonne partie d'attente au premier démarrage
 ## 1. Ce qu'il te faut
 
 - **Docker Desktop** (Windows ou Mac) ou Docker sur Linux : https://www.docker.com/products/docker-desktop/ — lance-le une fois installé et attends qu'il indique « running ».
-- **Git** : https://git-scm.com/downloads (pas nécessaire si tu as reçu le code en fichier .zip).
+- **Git** : https://git-scm.com/downloads.
 - Une **application d'authentification** sur ton téléphone (Google Authenticator, Microsoft Authenticator, 2FAS…). Les comptes administrateur demandent un code à 6 chiffres à la connexion.
 - Environ 3 Go d'espace libre.
 
 ## 2. Récupérer le code
 
-Accepte d'abord l'invitation GitHub reçue par mail (le dépôt est privé). Ensuite, avec Git :
+Tu reçois le code dans un fichier `pointon.bundle` : c'est le dépôt git complet, historique compris. Place-le dans un dossier vide, ouvre un terminal dans ce dossier, puis :
 
 ```bash
-git clone -b main https://github.com/cedricddd/poincon.git pointon
+git clone -b main pointon.bundle pointon
 cd pointon
 ```
 
-Git te demandera de te connecter à GitHub la première fois : une fenêtre de navigateur s'ouvre, valide avec ton compte.
-
-Pour récupérer plus tard les nouveautés : `git pull`, puis relance l'étape 4 (première commande seulement).
+Pour une version plus récente, je t'envoie un nouveau fichier : remplace l'ancien, lance `git pull` dans le dossier `pointon`, puis relance l'étape 4 (première commande seulement).
 
 Sous Windows, utilise PowerShell. Sous Mac ou Linux, le Terminal.
 
@@ -92,13 +90,13 @@ docker compose -f docker-compose.dev.yml down -v
 
 ## 8. Test de sécurité
 
-Cette partie s'adresse à toi si tu fais un audit de sécurité. Tu as accès à tout le code, historique git compris. Teste tout ce que tu veux **sur ton installation locale**.
+Cette partie s'adresse à toi si tu fais un audit de sécurité. Tu as tout le code, historique git compris. Teste tout ce que tu veux **sur ton installation locale**.
 
 ### Périmètre
 
-- **Dans le périmètre** : ton installation locale (http://localhost:3000, base sur le port 5433), le code source, les dépendances, les images et la configuration Docker, les workflows GitHub Actions (en lecture).
+- **Dans le périmètre** : ton installation locale (http://localhost:3000, base sur le port 5433), le code source, les dépendances, les images et la configuration Docker, les workflows GitHub Actions (à lire dans `.github/workflows`).
 - **Hors périmètre** : le site en ligne pointon.be et tout ce qui tourne dessus (serveur, base, mails, Stripe). Il contient les données réelles de clients, que je n'ai pas le droit de faire tester. Pas de scan, pas de brute force, pas de création de compte là-bas. Si une faille semble toucher la prod, décris-la dans le rapport sans l'essayer en ligne.
-- Le dépôt t'est ouvert en **lecture seule**. Ne pousse rien. Si tu veux proposer une correction, mets-la dans le rapport ou envoie-moi un patch.
+- Si tu veux proposer une correction, mets-la dans le rapport ou envoie-moi un patch (`git format-patch`).
 
 ### Avoir tous les rôles en local
 
@@ -130,7 +128,7 @@ Une fiche par problème :
 - ce que ça permet concrètement (quelles données, quel compte) ;
 - le fichier ou la route concernée si tu l'as trouvée, et une piste de correction.
 
-Envoie-le à cedric@pointon.be, en PDF ou en Markdown. Ne mets pas le détail des failles dans une issue GitHub ni sur un canal public.
+Envoie-le à cedric@pointon.be, en PDF ou en Markdown. Ne mets pas le détail des failles sur un canal public.
 
 ## En cas de souci
 
