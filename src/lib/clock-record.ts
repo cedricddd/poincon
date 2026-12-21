@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma'
+import { scheduleBreakShortfall } from '@/lib/clock'
 
 type BreakLike = { startedAt: Date; endedAt: Date | null }
 
@@ -18,6 +19,29 @@ export function computeDuration(
     return sum + Math.round((b.endedAt.getTime() - b.startedAt.getTime()) / 60000)
   }, 0)
   return Math.max(0, totalMinutes - breakMinutes)
+}
+
+/**
+ * Duration of an edited record, with the same schedule break as at clock-out
+ * (closeClockRecord): records without a work code lose the part of the schedule's
+ * unpaid break that their clocked breaks do not cover.
+ */
+async function editedDuration(
+  userId: string,
+  workModeId: string | null | undefined,
+  arrival: Date,
+  departure: Date | null,
+  breaks: BreakLike[] = []
+): Promise<number | null> {
+  const net = computeDuration(arrival, departure, breaks)
+  if (net === null || !departure || workModeId) return net
+  const userSchedule = await prisma.userSchedule.findUnique({
+    where: { userId },
+    select: { workSchedule: { select: { unpaidBreakMinutes: true } } },
+  })
+  const clockedBreak = Math.round((departure.getTime() - arrival.getTime()) / 60000) - net
+  const shortfall = scheduleBreakShortfall(net, userSchedule?.workSchedule?.unpaidBreakMinutes ?? 0, clockedBreak)
+  return Math.max(0, net - shortfall)
 }
 
 export function fmtBrussels(d: Date | null | undefined): string | null {
@@ -116,7 +140,7 @@ export async function applyClockCorrection(params: ApplyParams): Promise<ApplyRe
         arrivalTime: arrival,
         departureTime: departure,
         location: params.location ?? existing.location,
-        duration: computeDuration(arrival, departure, existing.breaks),
+        duration: await editedDuration(existing.userId, existing.workModeId, arrival, departure, existing.breaks),
         editedById,
         editedAt: new Date(),
         editReason,
@@ -139,7 +163,7 @@ export async function applyClockCorrection(params: ApplyParams): Promise<ApplyRe
       arrivalTime: arrival,
       departureTime: departure,
       location: params.location ?? 'Sur site',
-      duration: computeDuration(arrival, departure),
+      duration: await editedDuration(params.userId, null, arrival, departure),
       editedById,
       editedAt: new Date(),
       editReason,
@@ -219,7 +243,7 @@ export async function addBreakToRecord(params: BreakEditParams & { start: Date; 
   if (error) return { ok: false, error, status: 400 }
 
   const breaks = [...record.breaks, { startedAt: params.start, endedAt: params.end }]
-  const duration = computeDuration(record.arrivalTime, record.departureTime, breaks)
+  const duration = await editedDuration(record.userId, record.workModeId, record.arrivalTime, record.departureTime, breaks)
   await prisma.$transaction([
     prisma.breakEntry.create({ data: { clockRecordId: record.id, startedAt: params.start, endedAt: params.end } }),
     prisma.clockRecord.update({
@@ -252,7 +276,7 @@ export async function removeBreakFromRecord(params: BreakEditParams & { breakId:
   if (!record.breaks.some(b => b.id === params.breakId)) return { ok: false, error: 'Pause introuvable', status: 404 }
 
   const breaks = record.breaks.filter(b => b.id !== params.breakId)
-  const duration = computeDuration(record.arrivalTime, record.departureTime, breaks)
+  const duration = await editedDuration(record.userId, record.workModeId, record.arrivalTime, record.departureTime, breaks)
   await prisma.$transaction([
     prisma.breakEntry.delete({ where: { id: params.breakId } }),
     prisma.clockRecord.update({

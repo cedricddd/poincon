@@ -98,6 +98,23 @@ export function shouldSnapToSchedule(workModeId: string | null | undefined): boo
   return !workModeId
 }
 
+/** The minimum unpaid break only applies to days with more than 6 h worked (Belgian rule). */
+export const MIN_BREAK_THRESHOLD_MINUTES = 360
+
+/**
+ * Part of the schedule's unpaid break still to take off a closed record: the schedule's
+ * break minus the breaks actually clocked, only once more than 6 h were worked.
+ * Same rule as the Boni/Mali auto break, for records without a work code.
+ */
+export function scheduleBreakShortfall(
+  netWorkedMinutes: number,
+  unpaidBreakMinutes: number,
+  clockedBreakMinutes: number
+): number {
+  if (unpaidBreakMinutes <= 0 || netWorkedMinutes <= MIN_BREAK_THRESHOLD_MINUTES) return 0
+  return Math.max(0, unpaidBreakMinutes - clockedBreakMinutes)
+}
+
 export function computeShiftDuration(
   actualArrival: Date,
   actualDeparture: Date,
@@ -171,7 +188,12 @@ export async function closeClockRecord({
     return sum + Math.round((b.endedAt!.getTime() - b.startedAt.getTime()) / 60000)
   }, 0)
 
-  const finalDuration = Math.max(1, computedDuration - totalBreakMinutes)
+  // Records with a work code get their break from the Boni/Mali report instead.
+  const netWorked = computedDuration - totalBreakMinutes
+  const autoBreakMinutes = record.workModeId
+    ? 0
+    : scheduleBreakShortfall(netWorked, userSchedule?.workSchedule?.unpaidBreakMinutes ?? 0, totalBreakMinutes)
+  const finalDuration = Math.max(1, netWorked - autoBreakMinutes)
 
   const updated = await prisma.clockRecord.update({
     where: { id: record.id },
@@ -193,5 +215,5 @@ export async function closeClockRecord({
     })
   }
 
-  return { record: updated, finalDuration, hoursStandard, totalBreakMinutes }
+  return { record: updated, finalDuration, hoursStandard, totalBreakMinutes, autoBreakMinutes }
 }

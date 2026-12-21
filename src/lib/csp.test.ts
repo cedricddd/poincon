@@ -25,6 +25,11 @@ describe('buildCSP (production)', () => {
     )
   })
 
+  it('allows the PostHog replay blob worker without opening connect-src to PostHog', () => {
+    expect(directive(csp, 'worker-src')).toEqual(["'self'", 'blob:'])
+    expect(csp).not.toContain('posthog')
+  })
+
   it('still forbids framing by other sites', () => {
     expect(directive(csp, 'frame-ancestors')).toEqual(["'self'"])
   })

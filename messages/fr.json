@@ -2208,6 +2208,7 @@
   "cookieBanner": {
     "essential": "Pointon utilise des cookies essentiels au fonctionnement du service.",
     "ads": "Si vous acceptez, Pointon mesure aussi via Google Ads si une visite venant de ses annonces aboutit à une inscription (aucune publicité personnalisée).",
+    "audience": "Il mesure aussi, avec PostHog (serveurs dans l'UE), comment son site et son application sont utilisés, pour les améliorer.",
     "privacy": "Politique de confidentialité",
     "refuse": "Refuser",
     "accept": "Accepter"

@@ -63,6 +63,14 @@ ssh root@141.94.102.226 "pct exec 106 -- bash -c 'cd /opt/pointon && docker comp
 - Routes cron = **GET** (busybox wget ne fait pas de POST) · auth `x-cron-secret` → `/pointon-cron`
 - ⚠️ `anonymize-old-logs` n'est **PAS** dans le crontab → lancé à la maintenance mensuelle OVH (`/serveur-ovh-maintenance-mensuelle` étape 6b). Purge IP/UA à 1 an, anonymise à 5 ans.
 
+## Analytics (PostHog EU)
+
+- Navigateur : `src/components/PostHogAnalytics.tsx`, chargé **seulement après « Accepter »** (`src/lib/consent.ts`, clé `pp_cookie_consent_v3`)
+- Serveur : `src/lib/analytics.ts` → `track` / `trackForCompany` / `trackFirstClockIn` (jamais d'e-mail ni de nom, ne lève jamais)
+- Règle : **jamais EMPLOYEE, kiosque, QR, super-admin** → `src/lib/analytics-policy.ts`
+- Relais `/relay-ph` dans `src/proxy.ts` (retire les cookies ; ne PAS passer par des rewrites `next.config.js`)
+- Env : `NEXT_PUBLIC_POSTHOG_KEY` (figée au build) + `POSTHOG_KEY` ; vides = désactivé
+
 ## Deploy
 
 - **Prod** : pointon.be · OVH KS-5-A · LXC 106 (141.94.102.226)

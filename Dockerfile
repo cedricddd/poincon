@@ -18,6 +18,8 @@ COPY . .
 # dockerignored so the DSN must come in as a build arg (see docker-compose.yml)
 ARG NEXT_PUBLIC_SENTRY_DSN
 ENV NEXT_PUBLIC_SENTRY_DSN=$NEXT_PUBLIC_SENTRY_DSN
+ARG NEXT_PUBLIC_POSTHOG_KEY
+ENV NEXT_PUBLIC_POSTHOG_KEY=$NEXT_PUBLIC_POSTHOG_KEY
 
 # Compile-only build (skips static prerender of /_global-error — Next 16 bug)
 # Standalone output produces a self-contained server in .next/standalone/

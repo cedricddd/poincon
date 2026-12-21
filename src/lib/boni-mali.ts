@@ -1,4 +1,4 @@
-import { brusselsDateKey, parseShiftTime } from '@/lib/clock'
+import { brusselsDateKey, parseShiftTime, MIN_BREAK_THRESHOLD_MINUTES } from '@/lib/clock'
 
 // Boni/Mali engine — pure functions, no DB access.
 // A day's worked time is compared to the employee's contractual base (UserSchedule.hoursPerDay):
@@ -44,8 +44,8 @@ export type DayResult = {
   flags: DayFlag[]
 }
 
-/** The minimum unpaid break only applies to days with more than 6 h worked (Belgian rule). */
-export const MIN_BREAK_THRESHOLD_MINUTES = 360
+// Defined in clock.ts (which this module imports) so clock-out can apply the same rule.
+export { MIN_BREAK_THRESHOLD_MINUTES } from '@/lib/clock'
 
 type BreakLike = { startedAt: Date; endedAt: Date | null }
 

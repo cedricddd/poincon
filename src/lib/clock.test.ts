@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { computeShiftDuration, shouldSnapToSchedule } from './clock'
+import { computeShiftDuration, shouldSnapToSchedule, scheduleBreakShortfall } from './clock'
 
 // Brussels is UTC+1 in November: 07:56 local = 06:56Z.
 const at = (iso: string) => new Date(iso)
@@ -47,5 +47,30 @@ describe('computeShiftDuration', () => {
   it('snapping defaults to on for existing callers', () => {
     const { duration } = computeShiftDuration(arrival, departure, '08:30', '16:36', 7.6)
     expect(duration).toBe(484)
+  })
+})
+
+describe('scheduleBreakShortfall', () => {
+  // Real case: 10:00–18:00 schedule with a 30 min unpaid break, nobody clocks the break.
+  it('takes the whole schedule break off a full day without a clocked break', () => {
+    expect(scheduleBreakShortfall(480, 30, 0)).toBe(30)
+  })
+
+  it('only takes off what the clocked breaks did not cover', () => {
+    expect(scheduleBreakShortfall(465, 30, 15)).toBe(15)
+  })
+
+  it('takes nothing more when the clocked break is long enough', () => {
+    expect(scheduleBreakShortfall(450, 30, 30)).toBe(0)
+    expect(scheduleBreakShortfall(440, 30, 45)).toBe(0)
+  })
+
+  it('leaves days of 6 h or less untouched (half days)', () => {
+    expect(scheduleBreakShortfall(360, 30, 0)).toBe(0)
+    expect(scheduleBreakShortfall(240, 30, 0)).toBe(0)
+  })
+
+  it('does nothing when the schedule has no unpaid break', () => {
+    expect(scheduleBreakShortfall(480, 0, 0)).toBe(0)
   })
 })
