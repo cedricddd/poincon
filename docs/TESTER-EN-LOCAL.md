@@ -90,6 +90,48 @@ docker compose -f docker-compose.dev.yml exec app npx tsx scripts/seed-demo.ts
 docker compose -f docker-compose.dev.yml down -v
 ```
 
+## 8. Test de sécurité
+
+Cette partie s'adresse à toi si tu fais un audit de sécurité. Tu as accès à tout le code, historique git compris. Teste tout ce que tu veux **sur ton installation locale**.
+
+### Périmètre
+
+- **Dans le périmètre** : ton installation locale (http://localhost:3000, base sur le port 5433), le code source, les dépendances, les images et la configuration Docker, les workflows GitHub Actions (en lecture).
+- **Hors périmètre** : le site en ligne pointon.be et tout ce qui tourne dessus (serveur, base, mails, Stripe). Il contient les données réelles de clients, que je n'ai pas le droit de faire tester. Pas de scan, pas de brute force, pas de création de compte là-bas. Si une faille semble toucher la prod, décris-la dans le rapport sans l'essayer en ligne.
+- Le dépôt t'est ouvert en **lecture seule**. Ne pousse rien. Si tu veux proposer une correction, mets-la dans le rapport ou envoie-moi un patch.
+
+### Avoir tous les rôles en local
+
+Les comptes de l'étape 5 donnent Administrateur, Manager et Employé. Pour le **super-admin** (gestion de toutes les sociétés), choisis un mot de passe et lance :
+
+```bash
+docker compose -f docker-compose.dev.yml exec -e SUPER_ADMIN_PASSWORD='ChoisisUnMotDePasse!' app node prisma/seed-superadmin.js
+```
+
+Connecte-toi ensuite avec `cedric@ced-it.be` et ce mot de passe. Ce compte n'existe que sur ta machine.
+
+Pour tester l'isolation entre sociétés (un utilisateur d'une société qui lit ou modifie les données d'une autre), crée une deuxième société par l'inscription http://localhost:3000/fr/signup (pas de confirmation par mail, le compte est utilisable tout de suite).
+
+### Ce qui m'intéresse le plus
+
+- Accès aux données d'une autre société (IDOR, identifiants dans les URL et les corps de requêtes).
+- Montée de rôle : employé → manager → admin → super-admin.
+- Authentification : 2FA obligatoire des admins, réinitialisation du mot de passe, jetons d'invitation, sessions.
+- Pointage : falsification d'un pointage (QR de site, borne kiosque, heure, règles d'arrivée), modification sans trace dans l'audit.
+- Routes cron (`/api/cron/*`, en-tête `x-cron-secret`), webhooks Stripe, exports PDF/Excel et téléversement de logo.
+- Secrets oubliés dans le code ou l'historique git, dépendances vulnérables (`npm audit`).
+
+### Le rapport
+
+Une fiche par problème :
+
+- un titre court et une gravité (critique, élevée, moyenne, faible, info) ;
+- le rôle utilisé et les étapes pour reproduire (requête HTTP ou commande) ;
+- ce que ça permet concrètement (quelles données, quel compte) ;
+- le fichier ou la route concernée si tu l'as trouvée, et une piste de correction.
+
+Envoie-le à cedric@pointon.be, en PDF ou en Markdown. Ne mets pas le détail des failles dans une issue GitHub ni sur un canal public.
+
 ## En cas de souci
 
 - **La page ne s'ouvre pas** : attends encore une minute, puis regarde les logs (étape 3).
