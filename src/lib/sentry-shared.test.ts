@@ -115,6 +115,22 @@ describe('beforeSendError', () => {
     expect(beforeSendError(event)).toBe(event)
   })
 
+  it.each([
+    'The router state header was sent but could not be parsed.',
+    'The router state header was too large.',
+    'Multiple router state headers were sent. This is not allowed.',
+  ])('drops malformed router state header errors: %s', value => {
+    const event = makeEvent({ exception: { values: [{ type: 'Error', value }] } })
+    expect(beforeSendError(event)).toBeNull()
+  })
+
+  it('keeps errors that only mention the router state header', () => {
+    const event = makeEvent({
+      exception: { values: [{ type: 'Error', value: 'Failed to build router state: The router state header was sent but could not be parsed.' }] },
+    })
+    expect(beforeSendError(event)).not.toBeNull()
+  })
+
   it('strips sensitive request headers', () => {
     const event = makeEvent({
       request: {
