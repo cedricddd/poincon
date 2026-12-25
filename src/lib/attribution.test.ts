@@ -30,6 +30,26 @@ describe('attributionFromLanding', () => {
     expect(attributionFromLanding('https://pointon.be/fr/signup', 'https://www.pointon.be/fr')?.referrerHost).toBeUndefined()
   })
 
+  it('recovers the ad click from the previous page after a full page load', () => {
+    const a = attributionFromLanding('https://pointon.be/fr/signup', 'https://pointon.be/fr?gad_source=1&gclid=abc123')
+    expect(a).toEqual({ landingPath: '/fr', adClick: 'google', partial: true })
+    expect(JSON.stringify(a)).not.toContain('abc123')
+  })
+
+  it('marks a recovered landing as partial when the previous page had no campaign', () => {
+    expect(attributionFromLanding('https://pointon.be/nl/signup', 'https://pointon.be/nl')).toEqual({
+      landingPath: '/nl',
+      partial: true,
+    })
+  })
+
+  it('prefers a campaign on the current URL over the previous page', () => {
+    expect(attributionFromLanding('https://pointon.be/fr/signup?gclid=new', 'https://pointon.be/fr?utm_source=old')).toEqual({
+      landingPath: '/fr/signup',
+      adClick: 'google',
+    })
+  })
+
   it('returns null for an unparsable URL', () => {
     expect(attributionFromLanding('not a url', '')).toBeNull()
   })
@@ -46,6 +66,11 @@ describe('sanitizeAttribution', () => {
     const a = sanitizeAttribution({ utmCampaign: `a\u0000b${'c'.repeat(200)}` })
     expect(a?.utmCampaign).toHaveLength(100)
     expect(a?.utmCampaign?.startsWith('abc')).toBe(true)
+  })
+
+  it('keeps the partial flag only when it is exactly true', () => {
+    expect(sanitizeAttribution({ landingPath: '/fr', partial: true })).toEqual({ landingPath: '/fr', partial: true })
+    expect(sanitizeAttribution({ landingPath: '/fr', partial: 'yes' })).toEqual({ landingPath: '/fr' })
   })
 
   it('returns null for non-objects and empty objects', () => {
@@ -66,5 +91,10 @@ describe('describeAttribution', () => {
   it('says direct when nothing identifies the source', () => {
     expect(describeAttribution({ landingPath: '/fr' })).toBe('direct · /fr')
     expect(describeAttribution(null)).toBe('direct / inconnue')
+  })
+
+  it('does not call a recovered landing direct', () => {
+    expect(describeAttribution({ landingPath: '/fr', partial: true })).toBe('origine inconnue (page rechargée) · /fr')
+    expect(describeAttribution({ landingPath: '/fr', adClick: 'google', partial: true })).toBe('Google Ads · /fr')
   })
 })

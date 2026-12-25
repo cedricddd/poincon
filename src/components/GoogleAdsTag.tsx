@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Script from 'next/script'
+import { resolveLandingUrl } from '@/lib/attribution'
 import { hasConsent, onConsentChange } from '@/lib/consent'
 
 const GOOGLE_ADS_ID = 'AW-18339467634'
@@ -10,12 +11,14 @@ const GCLID_COOKIE_MAX_AGE = 90 * 24 * 60 * 60 // Google's own _gcl_aw lifetime
 
 // Ad click captured on the landing URL, kept in memory only (no storage before
 // consent). The locale layout never remounts on client-side navigation, so it
-// survives the landing → /signup journey even if consent comes later.
+// survives the landing → /signup journey even if consent comes later. After a
+// full page load it is read back from the same-origin referrer.
 let landingClick: { gclid: string; at: number } | null = null
 
 function captureLandingClick() {
   if (landingClick) return
-  const gclid = new URLSearchParams(window.location.search).get('gclid')
+  const landing = resolveLandingUrl(window.location.href, document.referrer)
+  const gclid = landing?.url.searchParams.get('gclid')
   if (gclid) landingClick = { gclid, at: Math.floor(Date.now() / 1000) }
 }
 
