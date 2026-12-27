@@ -115,6 +115,53 @@ describe('beforeSendError', () => {
     expect(beforeSendError(event)).toBe(event)
   })
 
+  it.each([
+    'The router state header was sent but could not be parsed.',
+    'The router state header was too large.',
+    'Multiple router state headers were sent. This is not allowed.',
+  ])('drops malformed router state header errors: %s', value => {
+    const event = makeEvent({ exception: { values: [{ type: 'Error', value }] } })
+    expect(beforeSendError(event)).toBeNull()
+  })
+
+  it('keeps errors that only mention the router state header', () => {
+    const event = makeEvent({
+      exception: { values: [{ type: 'Error', value: 'Failed to build router state: The router state header was sent but could not be parsed.' }] },
+    })
+    expect(beforeSendError(event)).not.toBeNull()
+  })
+
+  describe('SE Ranking crawler', () => {
+    const removeChildError = (userAgent: string, mechanism: string) =>
+      makeEvent({
+        request: { url: 'https://pointon.be/fr', headers: { 'User-Agent': userAgent } },
+        exception: {
+          values: [
+            {
+              type: 'TypeError',
+              value: "Cannot read properties of null (reading 'removeChild')",
+              mechanism: { type: mechanism, handled: false },
+            },
+          ],
+        },
+      })
+    const BROWSER = 'auto.browser.global_handlers.onerror'
+
+    it.each(['SEBot-WA', 'Mozilla/5.0 (compatible; SEBot/1.0)'])('drops its browser errors: %s', userAgent => {
+      expect(beforeSendError(removeChildError(userAgent, BROWSER))).toBeNull()
+    })
+
+    it('keeps the same error from a real visitor', () => {
+      const event = removeChildError('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0.0.0 Safari/537.36', BROWSER)
+      expect(beforeSendError(event)).toBe(event)
+    })
+
+    it('keeps server errors triggered by the crawler', () => {
+      const event = removeChildError('SEBot-WA', 'auto.function.nextjs.on_request_error')
+      expect(beforeSendError(event)).toBe(event)
+    })
+  })
+
   it('strips sensitive request headers', () => {
     const event = makeEvent({
       request: {

@@ -101,6 +101,31 @@ function isLinkScannerNoise(event: ErrorEvent): boolean {
   return LINK_SCANNER_RE.test(text)
 }
 
+// Next.js rejects a malformed `Next-Router-State-Tree` request header (bots and scanners
+// replaying RSC requests, or a tab still on the previous build after a deploy). The header
+// comes from the client and Next answers with an error page on its own: nothing to fix here.
+// Covers the three variants of parse-and-validate-flight-router-state (Next 16).
+const ROUTER_STATE_HEADER_RE =
+  /^(The router state header was sent but could not be parsed\.|The router state header was too large\.|Multiple router state headers were sent\. This is not allowed\.)$/
+
+function isRouterStateHeaderNoise(event: ErrorEvent): boolean {
+  const values = event.exception?.values ?? []
+  return [event.message, ...values.map(v => v.value)].some(text => ROUTER_STATE_HEADER_RE.test((text ?? '').trim()))
+}
+
+// SE Ranking's audit crawler (SEBot / SEBot-WA) runs our JavaScript in its own renderer, where
+// React can fail on a DOM the crawler altered ("Cannot read properties of null (reading
+// 'removeChild')"). Browser-side errors only: a server error hit by the crawler is a real bug.
+const CRAWLER_UA_RE = /\bSEBot\b/i
+
+function isCrawlerBrowserNoise(event: ErrorEvent): boolean {
+  const isBrowserError = (event.exception?.values ?? []).some(v => v.mechanism?.type?.startsWith('auto.browser.'))
+  if (!isBrowserError) return false
+  return Object.entries(event.request?.headers ?? {}).some(
+    ([name, value]) => name.toLowerCase() === 'user-agent' && CRAWLER_UA_RE.test(value)
+  )
+}
+
 function stripSensitiveHeaders(event: ErrorEvent): void {
   if (!event.request?.headers) return
   const safe = { ...event.request.headers }
@@ -113,10 +138,13 @@ function stripSensitiveHeaders(event: ErrorEvent): void {
 /** Shared `beforeSend`: scrubs secrets, then drops hydration mismatches that are
  *  attributable to a visitor's browser extension or that fire on an unauthenticated
  *  credential page (password-manager tampering — not actionable on our side), plus
- *  Outlook Safe Links scanner rejections. */
+ *  Outlook Safe Links scanner rejections, malformed router state headers and browser errors
+ *  raised inside SE Ranking's crawler. */
 export function beforeSendError(event: ErrorEvent): ErrorEvent | null {
   stripSensitiveHeaders(event)
   if (isLinkScannerNoise(event)) return null
+  if (isRouterStateHeaderNoise(event)) return null
+  if (isCrawlerBrowserNoise(event)) return null
   if (isHydrationError(event) && (looksLikeExtensionTampering(event) || isCredentialPage(event))) {
     return null
   }
