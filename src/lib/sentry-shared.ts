@@ -113,6 +113,19 @@ function isRouterStateHeaderNoise(event: ErrorEvent): boolean {
   return [event.message, ...values.map(v => v.value)].some(text => ROUTER_STATE_HEADER_RE.test((text ?? '').trim()))
 }
 
+// SE Ranking's audit crawler (SEBot / SEBot-WA) runs our JavaScript in its own renderer, where
+// React can fail on a DOM the crawler altered ("Cannot read properties of null (reading
+// 'removeChild')"). Browser-side errors only: a server error hit by the crawler is a real bug.
+const CRAWLER_UA_RE = /\bSEBot\b/i
+
+function isCrawlerBrowserNoise(event: ErrorEvent): boolean {
+  const isBrowserError = (event.exception?.values ?? []).some(v => v.mechanism?.type?.startsWith('auto.browser.'))
+  if (!isBrowserError) return false
+  return Object.entries(event.request?.headers ?? {}).some(
+    ([name, value]) => name.toLowerCase() === 'user-agent' && CRAWLER_UA_RE.test(value)
+  )
+}
+
 function stripSensitiveHeaders(event: ErrorEvent): void {
   if (!event.request?.headers) return
   const safe = { ...event.request.headers }
@@ -125,11 +138,13 @@ function stripSensitiveHeaders(event: ErrorEvent): void {
 /** Shared `beforeSend`: scrubs secrets, then drops hydration mismatches that are
  *  attributable to a visitor's browser extension or that fire on an unauthenticated
  *  credential page (password-manager tampering — not actionable on our side), plus
- *  Outlook Safe Links scanner rejections and malformed router state headers. */
+ *  Outlook Safe Links scanner rejections, malformed router state headers and browser errors
+ *  raised inside SE Ranking's crawler. */
 export function beforeSendError(event: ErrorEvent): ErrorEvent | null {
   stripSensitiveHeaders(event)
   if (isLinkScannerNoise(event)) return null
   if (isRouterStateHeaderNoise(event)) return null
+  if (isCrawlerBrowserNoise(event)) return null
   if (isHydrationError(event) && (looksLikeExtensionTampering(event) || isCredentialPage(event))) {
     return null
   }
