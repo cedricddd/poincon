@@ -1,6 +1,6 @@
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
-import { brusselsMidnightFromDateString, brusselsDayOffset } from '@/lib/clock'
+import { brusselsMidnightFromDateString, brusselsDayOffset, isValidDateParam } from '@/lib/clock'
 import { NextRequest, NextResponse } from 'next/server'
 
 const PAGE_SIZE = 30
@@ -12,7 +12,10 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const from = searchParams.get('from')
   const to = searchParams.get('to')
-  const page = Math.max(1, parseInt(searchParams.get('page') ?? '1'))
+  if (!isValidDateParam(from) || !isValidDateParam(to)) {
+    return NextResponse.json({ error: 'Invalid date' }, { status: 400 })
+  }
+  const page = Math.max(1, parseInt(searchParams.get('page') ?? '1') || 1)
 
   const where = {
     userId: session.user.id,

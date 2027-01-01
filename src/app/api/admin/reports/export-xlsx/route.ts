@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAdminWithCompany } from '@/lib/admin-security'
 import { prisma } from '@/lib/prisma'
 import { logAudit } from '@/lib/audit'
-import { brusselsDateKey, brusselsDayOffset, brusselsMidnightFromDateString } from '@/lib/clock'
+import { brusselsDateKey, brusselsDayOffset, brusselsMidnightFromDateString, isValidDateParam } from '@/lib/clock'
 import { LEAVE_TYPE_LABEL_FR } from '@/lib/leaveTypes'
 import { hasWorkRules } from '@/lib/work-modes'
 import { baseMinutesFromHours, type WorkModeRules } from '@/lib/boni-mali'
@@ -30,6 +30,9 @@ export async function GET(req: NextRequest) {
   const today = brusselsDateKey(new Date())
   const from = searchParams.get('from') || `${today.slice(0, 8)}01`
   const to = searchParams.get('to') || today
+  if (!isValidDateParam(from) || !isValidDateParam(to)) {
+    return NextResponse.json({ error: 'Invalid date' }, { status: 400 })
+  }
   const userId = searchParams.get('userId') || undefined
   if (!DATE_RE.test(from) || !DATE_RE.test(to) || from > to) {
     return NextResponse.json({ error: 'Période invalide' }, { status: 400 })

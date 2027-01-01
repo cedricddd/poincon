@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { computeShiftDuration, shouldSnapToSchedule, scheduleBreakShortfall } from './clock'
+import { computeShiftDuration, shouldSnapToSchedule, scheduleBreakShortfall, isValidDateParam } from './clock'
 
 // Brussels is UTC+1 in November: 07:56 local = 06:56Z.
 const at = (iso: string) => new Date(iso)
@@ -72,5 +72,14 @@ describe('scheduleBreakShortfall', () => {
 
   it('does nothing when the schedule has no unpaid break', () => {
     expect(scheduleBreakShortfall(480, 0, 0)).toBe(0)
+  })
+})
+
+describe('isValidDateParam', () => {
+  it('accepts an absent value and a real date', () => {
+    for (const v of [null, undefined, '', '2026-12-31']) expect(isValidDateParam(v)).toBe(true)
+  })
+  it('refuses what would crash the date query', () => {
+    for (const v of ['bad', '2026-13-01', '2026-99-99', "' OR 1=1"]) expect(isValidDateParam(v)).toBe(false)
   })
 })
