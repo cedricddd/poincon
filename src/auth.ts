@@ -2,7 +2,7 @@ import NextAuth, { type NextAuthConfig } from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
 import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rateLimit'
-import bcrypt from 'bcryptjs'
+import { checkPassword, padFailedLogin } from '@/lib/login-check'
 import { accountStateSelect, isAccountUsable, isAccountUsableById } from '@/lib/account-access'
 import { isTrustTokenValid, trustTokenFromCookieHeader, TRUST_COOKIE } from '@/lib/two-factor-trust'
 import { isAdminRole } from '@/lib/roles'
@@ -24,6 +24,7 @@ export const authConfig: NextAuthConfig = {
         rememberMe: { label: 'Se souvenir de moi', type: 'text' },
       },
       async authorize(credentials, request) {
+        const startedAt = performance.now()
         const rawEmail = credentials?.email as string | undefined
         const password = credentials?.password as string | undefined
         if (!rawEmail || !password) return null
@@ -44,11 +45,12 @@ export const authConfig: NextAuthConfig = {
             (await prisma.user.findUnique({ where: { email: rawEmail }, include })) ??
             (await prisma.user.findUnique({ where: { email }, include })) ??
             (await prisma.user.findFirst({ where: { email: { equals: email, mode: 'insensitive' } }, include }))
-          if (!user || !user.password) return null
-          if (!isAccountUsable(user)) return null
-
-          const isValid = await bcrypt.compare(password, user.password)
-          if (!isValid) return null
+          // Same work and same minimum time for every refusal (see login-check.ts)
+          const isValid = await checkPassword(password, user?.password)
+          if (!user || !isValid || !isAccountUsable(user)) {
+            await padFailedLogin(startedAt)
+            return null
+          }
 
           return {
             id: user.id,
