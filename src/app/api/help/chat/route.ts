@@ -112,7 +112,7 @@ Gérer tous les utilisateurs de l'entreprise. Créer un utilisateur directement 
 Tableau de toutes les invitations envoyées (email, nom, rôle, statut : en attente / expirée / utilisée). Actions : copier le lien, renvoyer l'email, annuler.
 
 ### Audit (/admin/dashboard/audit)
-Journal de toutes les actions effectuées dans l'application (date, utilisateur, action, ressource, modifications, IP). Filtres par action, utilisateur et date. Export CSV et PDF.
+Journal de toutes les actions effectuées dans l'application, y compris les connexions des administrateurs, réussies et refusées (date, utilisateur, action, ressource, modifications, IP). Filtres par action, utilisateur et date. Export CSV et PDF.
 
 ### Paramètres (/admin/dashboard/settings)
 6 sections :

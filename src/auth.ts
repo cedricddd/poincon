@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rateLimit'
 import { checkPassword, padFailedLogin } from '@/lib/login-check'
 import { accountStateSelect, isAccountUsable, isAccountUsableById } from '@/lib/account-access'
+import { logAdminLogin } from '@/lib/login-audit'
 import { isTrustTokenValid, trustTokenFromCookieHeader, TRUST_COOKIE } from '@/lib/two-factor-trust'
 import { isAdminRole } from '@/lib/roles'
 import { normalizeEmail } from '@/lib/email'
@@ -48,9 +49,22 @@ export const authConfig: NextAuthConfig = {
           // Same work and same minimum time for every refusal (see login-check.ts)
           const isValid = await checkPassword(password, user?.password)
           if (!user || !isValid || !isAccountUsable(user)) {
+            // Written before the padding, so the extra query does not show in the response time
+            if (user) {
+              await logAdminLogin(user, { action: 'login_failed', refusal: isValid ? 'account_disabled' : 'wrong_password' }, request?.headers)
+            }
             await padFailedLogin(startedAt)
             return null
           }
+
+          // 2FA is skipped only on a device that passed the code in the last 30 days
+          const twoFactorVerified = user.twoFactorEnabled && isTrustTokenValid(
+            trustTokenFromCookieHeader(request?.headers?.get('cookie')), user.id, user.twoFactorSecret,
+          )
+          await logAdminLogin(user, {
+            action: 'login',
+            twoFactor: twoFactorVerified ? 'trusted_device' : user.twoFactorEnabled ? 'code_required' : 'setup_required',
+          }, request?.headers)
 
           return {
             id: user.id,
@@ -59,10 +73,7 @@ export const authConfig: NextAuthConfig = {
             role: user.role,
             rememberMe: credentials?.rememberMe === 'true',
             twoFactorEnabled: user.twoFactorEnabled,
-            // 2FA is skipped only on a device that passed the code in the last 30 days
-            twoFactorVerified: user.twoFactorEnabled && isTrustTokenValid(
-              trustTokenFromCookieHeader(request?.headers?.get('cookie')), user.id, user.twoFactorSecret,
-            ),
+            twoFactorVerified,
           }
         } catch (error) {
           console.error('Auth error:', error)

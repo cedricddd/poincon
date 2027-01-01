@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { generateSecret, verifyTOTP, keyUri } from '@/lib/totp'
 import QRCode from 'qrcode'
 import { setTrustCookie } from '@/lib/two-factor-trust'
+import { logAdminLogin } from '@/lib/login-audit'
 
 // Setup is only for an account without 2FA (first time, or after "change device").
 // Once 2FA is on, a password alone must never be enough to replace the secret.
@@ -64,6 +65,8 @@ export async function POST(req: Request) {
     where: { id: session.user.id },
     data: { twoFactorSecret: secret, twoFactorEnabled: true },
   })
+
+  await logAdminLogin({ id: session.user.id, role }, { action: 'login_2fa_setup' }, req.headers)
 
   // The code just proved the new device: trust it, no second code needed.
   const res = NextResponse.json({ success: true })

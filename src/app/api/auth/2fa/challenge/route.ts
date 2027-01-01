@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { verifyTOTP } from '@/lib/totp'
 import { rateLimit } from '@/lib/rateLimit'
 import { setTrustCookie } from '@/lib/two-factor-trust'
+import { logAdminLogin } from '@/lib/login-audit'
 
 // POST — verify TOTP during login (user already has a session, twoFactorVerified is still false)
 export async function POST(req: NextRequest) {
@@ -26,9 +27,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: '2FA not configured' }, { status: 400 })
   }
 
+  const account = { id: session.user.id, role: session.user.role }
   if (!verifyTOTP(code, user.twoFactorSecret)) {
+    await logAdminLogin(account, { action: 'login_2fa_failed' }, req.headers)
     return NextResponse.json({ error: 'Invalid code' }, { status: 400 })
   }
+
+  await logAdminLogin(account, { action: 'login_2fa' }, req.headers)
 
   // Trust this device (browser) for 30 days; the client then refreshes its session.
   const res = NextResponse.json({ success: true })

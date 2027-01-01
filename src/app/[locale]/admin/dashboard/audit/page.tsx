@@ -52,6 +52,11 @@ const actionBadgeColor: Record<string, string> = {
   manager_create: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200',
   manager_approve: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
   manager_reject: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+  login: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+  login_failed: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+  login_2fa: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+  login_2fa_failed: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+  login_2fa_setup: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
 }
 
 const ACTION_KEY: Record<string, string> = {
@@ -73,6 +78,11 @@ const ACTION_KEY: Record<string, string> = {
   manager_create: 'actManagerCreate',
   manager_approve: 'actManagerApprove',
   manager_reject: 'actManagerReject',
+  login: 'actLogin',
+  login_failed: 'actLoginFailed',
+  login_2fa: 'actLogin2fa',
+  login_2fa_failed: 'actLogin2faFailed',
+  login_2fa_setup: 'actLogin2faSetup',
 }
 
 type TFn = (key: string, values?: Record<string, string | number>) => string
@@ -195,6 +205,16 @@ export default function AuditPage() {
     try {
       const c = JSON.parse(raw)
       const parts: string[] = []
+
+      // Admin sign-ins
+      const loginLabels: Record<string, string> = {
+        trusted_device: t('loginTrustedDevice'),
+        code_required: t('loginCodeRequired'),
+        setup_required: t('loginSetupRequired'),
+        wrong_password: t('loginWrongPassword'),
+        account_disabled: t('loginAccountDisabled'),
+      }
+      if (loginLabels[c.twoFactor ?? c.refusal]) parts.push(loginLabels[c.twoFactor ?? c.refusal])
 
       // Time-off / leave events
       const leaveTypeLabels: Record<string, string> = { ANNUAL: t('leaveAnnual'), SICK: t('leaveSick'), MATERNITY: t('leaveMaternity'), ECONOMIC_UNEMPLOYMENT: t('leaveEconomicUnemployment'), PUBLIC_HOLIDAY: t('leavePublicHoliday') }
@@ -392,6 +412,11 @@ export default function AuditPage() {
               <option value="admin_invite_user">{t('actAdminInvite')}</option>
               <option value="admin_cancel_invitation">{t('actAdminCancelInvite')}</option>
               <option value="admin_balance_adjustment">{t('actAdminBalanceAdj')}</option>
+              <option value="login">{t('actLogin')}</option>
+              <option value="login_failed">{t('actLoginFailed')}</option>
+              <option value="login_2fa">{t('actLogin2fa')}</option>
+              <option value="login_2fa_failed">{t('actLogin2faFailed')}</option>
+              <option value="login_2fa_setup">{t('actLogin2faSetup')}</option>
             </select>
           </div>
 
