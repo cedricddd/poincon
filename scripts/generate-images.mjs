@@ -1,6 +1,6 @@
 /**
  * fal.ai image generation for PoinçOn landing page
- * Usage: node scripts/generate-images.mjs
+ * Usage: FAL_KEY=... node scripts/generate-images.mjs
  *
  * UI reference:
  *   - Dark sidebar (left, 256px), white/light content area
@@ -17,7 +17,11 @@ import { fileURLToPath } from 'url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUT_DIR = join(__dirname, '..', 'public', 'images')
 
-const FAL_KEY = '8b88c915-6341-4a55-83c3-925417adec18:cc3bbf75cdc8154da1e7a75cc9f3dca5'
+const FAL_KEY = process.env.FAL_KEY
+if (!FAL_KEY) {
+  console.error('FAL_KEY is required (fal.ai dashboard > API Keys)')
+  process.exit(1)
+}
 const MODEL = 'fal-ai/flux/dev'
 
 const images = [

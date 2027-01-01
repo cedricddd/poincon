@@ -1,29 +1,9 @@
 const { PrismaClient } = require('@prisma/client')
-const bcrypt = require('bcryptjs')
 
 const prisma = new PrismaClient()
 
 async function main() {
-  const hashedPassword = await bcrypt.hash('password123', 10)
-
-  try {
-    const user = await prisma.user.upsert({
-      where: { email: 'admin@pointon.be' },
-      update: { password: hashedPassword },
-      create: {
-        email: 'admin@pointon.be',
-        name: 'Admin User',
-        password: hashedPassword,
-        role: 'ADMIN',
-        active: true,
-      },
-    })
-    console.log('✅ User created/updated:', user.email)
-  } catch (e) {
-    console.error('❌ Error creating user:', e.message)
-    throw e
-  }
-
+  // Plans only. Never create an account here: this script runs in production.
   // Pricing (HTVA): FREE=0 | STARTER=19.90 | TEAM=44.90 | BUSINESS=69.90 | ENTERPRISE=devis
   // Extra seats (HTVA): STARTER=+2.90 | TEAM=+2.60 | BUSINESS=+2.20
   // Annual = 10 months (2 months free = -17%)
