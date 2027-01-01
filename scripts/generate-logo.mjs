@@ -3,7 +3,7 @@
  * Recraft v3 is specialized for logos, icons, and vector illustrations.
  *
  * Usage:
- *   node scripts/generate-logo.mjs
+ *   FAL_KEY=... node scripts/generate-logo.mjs
  *
  * Output: public/images/logo-*.png
  * After review, copy the best one to public/logo.png and use in the app.
@@ -16,7 +16,11 @@ import { fileURLToPath } from 'url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUT_DIR = join(__dirname, '..', 'public', 'images')
 
-const FAL_KEY = '8b88c915-6341-4a55-83c3-925417adec18:cc3bbf75cdc8154da1e7a75cc9f3dca5'
+const FAL_KEY = process.env.FAL_KEY
+if (!FAL_KEY) {
+  console.error('FAL_KEY is required (fal.ai dashboard > API Keys)')
+  process.exit(1)
+}
 
 // Recraft v3 — best fal.ai model for logos, brand assets, vector illustrations
 const MODEL = 'fal-ai/recraft-v3'
