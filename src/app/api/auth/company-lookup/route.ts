@@ -1,14 +1,16 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
+import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 
-export async function GET(req: NextRequest) {
-  const email = req.nextUrl.searchParams.get('email')
-  if (!email || !email.includes('@')) {
-    return NextResponse.json(null)
-  }
+// Name and logo of the signed-in user's own company, kept by the login page on a remembered
+// device. Never look a company up from an email here: without a session, that tells anyone
+// which emails have an account and where their owner works.
+export async function GET() {
+  const session = await auth()
+  if (!session?.user?.id) return NextResponse.json(null, { status: 401 })
 
   const user = await prisma.user.findUnique({
-    where: { email: email.toLowerCase().trim() },
+    where: { id: session.user.id },
     select: {
       companyMember: { select: { name: true, logoUrl: true } },
       company: { select: { name: true, logoUrl: true } },
@@ -16,7 +18,5 @@ export async function GET(req: NextRequest) {
   })
 
   const company = user?.companyMember ?? user?.company
-  if (!company) return NextResponse.json(null)
-
-  return NextResponse.json({ name: company.name, logoUrl: company.logoUrl })
+  return NextResponse.json(company ? { name: company.name, logoUrl: company.logoUrl } : null)
 }

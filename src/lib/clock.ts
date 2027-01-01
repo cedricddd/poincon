@@ -90,6 +90,11 @@ export function brusselsMidnightFromDateString(dateStr: string): Date {
   return parseShiftTime('00:00', noonUtc)
 }
 
+/** False when a date query parameter is present but is not a real date (answer 400, not 500). */
+export function isValidDateParam(value: string | null | undefined): boolean {
+  return !value || !Number.isNaN(new Date(`${value}T12:00:00Z`).getTime())
+}
+
 // A record carrying a work code is settled by the Boni/Mali rules on actual times
 // (src/lib/boni-mali.ts): snapping it onto the schedule would silently drop real
 // worked minutes from the stored duration. Records without a code keep the

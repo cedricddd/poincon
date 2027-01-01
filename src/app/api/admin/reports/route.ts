@@ -2,7 +2,7 @@ import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { isAdminRole } from '@/lib/roles'
 import { getUserPlan, planCanAccess } from '@/lib/plan'
-import { brusselsMidnightFromDateString, brusselsDayOffset } from '@/lib/clock'
+import { brusselsMidnightFromDateString, brusselsDayOffset, isValidDateParam } from '@/lib/clock'
 import { NextRequest, NextResponse } from 'next/server'
 
 async function requireAdmin() {
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
   if (!adminUser?.companyId) return NextResponse.json({ error: 'No company' }, { status: 403 })
 
   const { searchParams } = new URL(req.url)
-  const page = parseInt(searchParams.get('page') ?? '1')
+  const page = Math.max(1, parseInt(searchParams.get('page') ?? '1') || 1)
   const limit = 50
 
   // Advanced filters only available on paid plans
@@ -34,6 +34,9 @@ export async function GET(req: NextRequest) {
   const siteId = isAdvanced ? (searchParams.get('siteId') || undefined) : undefined
   const from = isAdvanced ? searchParams.get('from') : null
   const to = isAdvanced ? searchParams.get('to') : null
+  if (!isValidDateParam(from) || !isValidDateParam(to)) {
+    return NextResponse.json({ error: 'Invalid date' }, { status: 400 })
+  }
 
   const where = {
     user: { companyId: adminUser.companyId },

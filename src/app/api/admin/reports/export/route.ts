@@ -2,7 +2,7 @@ import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { isAdminRole } from '@/lib/roles'
 import { getUserPlan, planCanAccess, planCsvExportMaxDays } from '@/lib/plan'
-import { brusselsDateKey, brusselsDayOffset, brusselsMidnightFromDateString } from '@/lib/clock'
+import { brusselsDateKey, brusselsDayOffset, brusselsMidnightFromDateString, isValidDateParam } from '@/lib/clock'
 import { LEAVE_TYPE_LABEL_FR } from '@/lib/leaveTypes'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -81,6 +81,9 @@ export async function GET(req: NextRequest) {
   const siteId = canFilter ? (searchParams.get('siteId') || undefined) : undefined
   const from = canFilter ? searchParams.get('from') : null
   const to = canFilter ? searchParams.get('to') : null
+  if (!isValidDateParam(from) || !isValidDateParam(to)) {
+    return NextResponse.json({ error: 'Invalid date' }, { status: 400 })
+  }
 
   // Enforce max date range for FREE plan (30 days)
   if (maxDays !== -1 && from && to) {

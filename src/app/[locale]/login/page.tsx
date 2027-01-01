@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { signIn } from 'next-auth/react'
 import Image from 'next/image'
@@ -9,10 +9,19 @@ import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Logo } from '@/components/Logo'
 import { LocaleSwitcher } from '@/components/LocaleSwitcher'
+import { parseRememberedCompany, type RememberedCompany } from '@/lib/remembered-company'
 
-interface CompanyInfo {
-  name: string
-  logoUrl: string | null
+// Saves the signed-in user's company, so this device shows its logo on the next sign-in.
+// Cosmetic only: a slow or failed request never blocks the sign-in.
+async function rememberCompany() {
+  try {
+    const res = await fetch('/api/auth/company-lookup', { signal: AbortSignal.timeout(2000) })
+    const company = res.ok ? await res.json() : null
+    if (company) localStorage.setItem('rememberedCompany', JSON.stringify(company))
+    else localStorage.removeItem('rememberedCompany')
+  } catch {
+    localStorage.removeItem('rememberedCompany')
+  }
 }
 
 export default function LoginPage() {
@@ -27,27 +36,11 @@ export default function LoginPage() {
     if (saved) {
       setEmail(saved)
       setRememberMe(true)
+      setCompany(parseRememberedCompany(localStorage.getItem('rememberedCompany')))
     }
   }, [])
   const [error, setError] = useState('')
-  const [company, setCompany] = useState<CompanyInfo | null>(null)
-  const [lookingUp, setLookingUp] = useState(false)
-
-  const lookupCompany = useCallback(async (value: string) => {
-    if (!value.includes('@') || !value.includes('.')) return
-    setLookingUp(true)
-    try {
-      const res = await fetch(`/api/auth/company-lookup?email=${encodeURIComponent(value)}`)
-      const data = await res.json()
-      setCompany(data)
-    } catch {
-      setCompany(null)
-    } finally {
-      setLookingUp(false)
-    }
-  }, [])
-
-  const handleEmailBlur = () => lookupCompany(email)
+  const [company, setCompany] = useState<RememberedCompany | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -73,8 +66,10 @@ export default function LoginPage() {
       } else if (result?.ok) {
         if (rememberMe) {
           localStorage.setItem('rememberedEmail', email)
+          await rememberCompany()
         } else {
           localStorage.removeItem('rememberedEmail')
+          localStorage.removeItem('rememberedCompany')
         }
         // Hard navigation: avoids the Next.js router cache serving the pre-auth state.
         // Only QR clock pages (a printed site QR, or the in-app scanner after a dynamic QR) are
@@ -148,8 +143,7 @@ export default function LoginPage() {
                 id="email"
                 type="email"
                 value={email}
-                onChange={e => { setEmail(e.target.value); if (!e.target.value) setCompany(null) }}
-                onBlur={handleEmailBlur}
+                onChange={e => { setEmail(e.target.value); setCompany(null) }}
                 placeholder={t('emailPlaceholder')}
                 required
                 suppressHydrationWarning

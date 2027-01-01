@@ -1,3 +1,4 @@
+import { isValidDateParam } from '@/lib/clock'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { isAdminRole } from '@/lib/roles'
@@ -33,6 +34,9 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const from = searchParams.get('from')
   const to = searchParams.get('to')
+  if (!isValidDateParam(from) || !isValidDateParam(to)) {
+    return NextResponse.json({ error: 'Invalid date' }, { status: 400 })
+  }
   const teamId = searchParams.get('teamId')
   const groupBy = (searchParams.get('groupBy') ?? 'employee') as ReportGroupBy
 

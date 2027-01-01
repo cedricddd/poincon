@@ -1,7 +1,7 @@
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { isAdminRole } from '@/lib/roles'
-import { brusselsMidnightFromDateString, brusselsDayOffset } from '@/lib/clock'
+import { brusselsMidnightFromDateString, brusselsDayOffset, isValidDateParam } from '@/lib/clock'
 import { NextRequest, NextResponse } from 'next/server'
 
 async function requireAdmin() {
@@ -26,6 +26,9 @@ export async function GET(req: NextRequest) {
   const action = url.searchParams.get('action') ?? undefined
   const from = url.searchParams.get('from')
   const to = url.searchParams.get('to')
+  if (!isValidDateParam(from) || !isValidDateParam(to)) {
+    return NextResponse.json({ error: 'Invalid date' }, { status: 400 })
+  }
 
   const where: any = { user: { companyId: admin.companyId } }
   if (userId) where.userId = userId
